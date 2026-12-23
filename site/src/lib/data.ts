@@ -215,10 +215,6 @@ interface Bench {
   aside?: BenchData["aside"];
 }
 const providers = [...new Set(runs.map((r) => r.provider))].map(providerInfo).sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
-// For variable plans, show the sizes actually used, including older runs with a CPU cap.
-for (const p of providers) {
-  p.plan ||= [...new Set(runs.filter((r) => r.provider === p.id).map((r) => r.size))].join(" or ");
-}
 const ids = providers.map((p) => p.id);
 const checked = new Date(CHECKED).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const restarted = providers.filter((p) => results(p.id, "resume").some((r) => r.cycles.some((c) => c.back_ms !== null && c.restarted.length))).map((p) => p.name);
@@ -229,7 +225,7 @@ const BENCHES: Bench[] = [
     label: "SandboxBench",
     main: total("job", "SandboxBench", overall),
     parts: OVERALL,
-    what: "Time to start a sandbox and run four workloads.",
+    what: "Time to start a sandbox and run four workloads on 4 vCPU and 8 GB.",
     note: "The total adds up the median time of each part, with no weighting. Docker is left out because some providers don't support it.",
   },
   {
@@ -237,7 +233,7 @@ const BENCHES: Bench[] = [
     label: "Price",
     main: measure("cost", "1,000 runs", "$", 2, runCost),
     more: [measure("hour", "Price per hour", "$", 3, hourPrice)],
-    what: `Cost of running the whole benchmark 1,000 times. Prices are from ${checked}.`,
+    what: `Cost of running the whole benchmark 1,000 times with 4 vCPU and 8 GB. Prices are from ${checked}.`,
     note: "Cost is the price per hour multiplied by the SandboxBench time. Modal, Sprites and Vercel Sandbox charge for what you use, so their price per hour is the average while the benchmark ran. It's based on the usage Modal and Sprites billed us for, and on the CPU time we measured on Vercel Sandbox. Namespace bills by the minute, so its cost is the average of its runs. Free credits, discounts and storage while running aren't included. Anything you use counts towards the monthly minimum.",
   },
   {
