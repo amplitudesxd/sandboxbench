@@ -1,4 +1,4 @@
-// Pay-as-you-go list prices for 4 vCPU and 8 GB, in US dollars.
+// Pay-as-you-go list prices in US dollars.
 export const CHECKED = "2026-12-22";
 export interface Price {
   hour: number;

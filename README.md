@@ -3,8 +3,9 @@
 Benchmarks for AI agent sandboxes: real builds, startup time, CPU, disk, network
 and price. The results are at [sandboxben.ch](https://sandboxben.ch).
 
-Every provider gets the same work on 4 vCPU and 8 GB, with every tool and repo
-pinned to a version. The harness calls each provider's HTTP API directly.
+Every provider gets the same work, with every tool and repo pinned to a version.
+The standard size is 4 vCPU and 8 GB. Modal uses its default CPU bursting
+policy and can exceed 4 vCPU. The harness calls each provider's HTTP API directly.
 
 | Suite | What it does | Runs |
 | --- | --- | --- |
@@ -15,11 +16,10 @@ pinned to a version. The harness calls each provider's HTTP API directly.
 
 Each run gets a new sandbox, which is deleted afterwards.
 
-On Modal, 4 vCPU and 8 GiB are limits. The harness uses
-[Modal's default requests](https://modal.com/docs/guide/sandbox-resources)
-of 0.125 CPU cores and 128 MiB. The sandbox can burst up to the limits when
-capacity is available. The site uses the CPU and memory Modal billed for
-the timed steps to calculate the hourly price.
+The harness uses [Modal's default requests](https://modal.com/docs/guide/sandbox-resources)
+of 0.125 CPU cores and 128 MiB and sets only the 8 GiB memory limit.
+The site calculates the hourly price from the CPU and memory Modal billed
+for the timed steps.
 
 ## Run it
 

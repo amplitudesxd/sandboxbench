@@ -289,11 +289,8 @@ function stateOf(h: Handle): State {
 }
 
 async function start(name: string, image: string, timeoutSecs: number) {
-  // Modal bills at least the request. Use its defaults and cap bursts at the benchmark size.
-  const resources = pb(
-    [2, 128], [3, 125],   // requests in MiB and millicores
-    [5, 8192], [7, 4000], // limits in MiB and millicores
-  );
+  // Use Modal's default requests and CPU limit. Cap memory at 8 GiB.
+  const resources = pb([2, 128], [3, 125], [5, 8192]); // memory MiB, CPU millicores, memory max MiB
   const definition = pb(
     [3, image],
     [5, resources],
@@ -404,7 +401,7 @@ async function terminate(id: string) {
 
 export const modal: Adapter = {
   name: "modal",
-  size: "4 vCPU / 8 GiB (burst from 0.125 cores / 128 MiB)",
+  size: "Default CPU bursting / 8 GiB limit (request 0.125 cores / 128 MiB)",
 
   async create(label) {
     const name = uniqueName(label);
