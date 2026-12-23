@@ -15,6 +15,12 @@ pinned to a version. The harness calls each provider's HTTP API directly.
 
 Each run gets a new sandbox, which is deleted afterwards.
 
+On Modal, 4 vCPU and 8 GiB are limits. The harness uses
+[Modal's default requests](https://modal.com/docs/guide/sandbox-resources)
+of 0.125 CPU cores and 128 MiB. The sandbox can burst up to the limits when
+capacity is available. The site uses the CPU and memory Modal billed for
+the timed steps to calculate the hourly price.
+
 ## Run it
 
 You need Node 26 and Go 1.24.5 or newer.
