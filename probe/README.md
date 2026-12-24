@@ -25,6 +25,11 @@ because some providers drop long connections.
 `machine` is always in the report: CPU, memory, kernel, kind of virtualisation,
 and whether there is root, Docker and `/dev/kvm`.
 
+The memory fill test checks for newly added RAM each time it reaches its
+target. On VMs that add memory on demand, `memory.fill.limit_bytes` can
+therefore exceed the initial `machine.memory_bytes`. The cgroup limit still
+applies. The copy test sizes its buffers using the initial memory reading.
+
 ## Lost CPU time
 
 `/proc/stat` only reports steal on some virtual machines, so the probe measures
