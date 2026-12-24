@@ -273,7 +273,8 @@ export const modal: Adapter = {
     s.memorySnapshots.push(snapshot);
     s.stopped = true;
     return async () => {
-      const { id, ...access } = sandboxAccess(await control("SandboxRestoreV2", pb([1, snapshot])));
+      // name=None: an immediate restore can race with release of the old sandbox's name.
+      const { id, ...access } = sandboxAccess(await control("SandboxRestoreV2", pb([1, snapshot], [3, 1])));
       h.id = id;
       Object.assign(s, access, { stopped: false });
     };
