@@ -100,20 +100,11 @@ function stateOf(h: Handle): State {
   return s;
 }
 
-// Memory snapshots can lose background processes launched by exec. Have the
-// entrypoint start them once the harness has uploaded the workload.
-const LAUNCH = "/tmp/sbx-launch";
-const ENTRYPOINT = ["/bin/sh", "-c", `
-  [ -p ${LAUNCH} ] || mkfifo -m 600 ${LAUNCH} || exit 1
-  while command=$(cat ${LAUNCH}); do sh -c "$command" </dev/null & done
-`];
-
 async function start(name: string, image: string, timeoutSecs: number, snapshotEnabled: boolean) {
   // Modal's default requests, so it bills what is used, with the same limits as everyone else.
   // With a 4,000 millicore limit the guest exposes four CPUs.
   const resources = pb([2, 128], [3, 125], [5, 8192], [7, 4000]); // memory, CPU, memory max, CPU max
   const definition = pb(
-    ...(snapshotEnabled ? ENTRYPOINT : []).map((arg): [number, Value] => [1, arg]),
     [3, image],
     [5, resources],
     [7, timeoutSecs],
@@ -252,11 +243,6 @@ export const modal: Adapter = {
   },
 
   async spawnDetached(h, command) {
-    if (stateOf(h).snapshotEnabled) {
-      const r = await run(h, ["/bin/sh", "-c", `[ -p ${LAUNCH} ] && cat >${LAUNCH}`], 30, Buffer.from(command));
-      if (r.exitCode !== 0) throw new Error("modal: could not send command to the entrypoint");
-      return;
-    }
     await startExec(h, ["/bin/sh", "-c", command], DISCARD);
   },
 
