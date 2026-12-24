@@ -17,6 +17,8 @@ export const CPUS = 4;
 const GB = 8;
 export const PRICES: Record<string, Price> = {
   boat: { hour: 0.036, monthly: 20, stopped: 0, source: "https://docs.boat.dev/pricing" },
+  // Listed in euro (€0.058), at the pricing page's dollar rate of 2026-12-23.
+  briq: { hour: 0.058 * 1.0678, stopped: 0, source: "https://briq.cloud/pricing" },
   e2b: { hour: (CPUS * 0.000014 + GB * 0.0000045) * 3600, stopped: 0, source: "https://e2b.dev/pricing" },
   daytona: { hour: CPUS * 0.0504 + GB * 0.0162, stopped: 0.000108 * MONTH, source: "https://www.daytona.io/pricing" },
   // Bills the CPU and memory we request, or more if more is used. Each busy vCPU counts as a core.
