@@ -110,7 +110,7 @@ const ENTRYPOINT = ["/bin/sh", "-c", `
 
 async function start(name: string, image: string, timeoutSecs: number, snapshotEnabled: boolean) {
   // Modal's default requests, so it bills what is used, with the same limits as everyone else.
-  // Requests count cores, limits count vCPUs.
+  // With a 4,000 millicore limit the guest exposes four CPUs.
   const resources = pb([2, 128], [3, 125], [5, 8192], [7, 4000]); // memory, CPU, memory max, CPU max
   const definition = pb(
     ...(snapshotEnabled ? ENTRYPOINT : []).map((arg): [number, Value] => [1, arg]),
@@ -119,7 +119,7 @@ async function start(name: string, image: string, timeoutSecs: number, snapshotE
     [7, timeoutSecs],
     [22, pb([1, 1])],
     [24, snapshotEnabled || undefined],
-    [28, snapshotEnabled ? "vm" : undefined],
+    [28, "vm"],
     [30, name],
   );
   // Not retried, or a second sandbox could be left behind.
@@ -233,7 +233,7 @@ async function remove(method: string, id: string) {
 
 export const modal: Adapter = {
   name: "modal",
-  size: "up to 4 vCPU / 8 GiB (requests 0.125 cores / 128 MiB)",
+  size: "VM, up to 4 vCPU / 8 GiB (requests 0.125 cores / 128 MiB)",
 
   async create(label) {
     const name = uniqueName(label);

@@ -15,10 +15,11 @@ pinned to a version. The harness calls each provider's HTTP API directly.
 
 Each run gets a new sandbox, which is deleted afterwards.
 
-For Modal, `resume` uses [memory snapshots](https://modal.com/docs/guide/sandbox-snapshots#memory-snapshots)
-on the VM runtime. The sandbox entrypoint starts the app and database so
-both can survive the snapshot. The wake timer includes restoring the VM,
-getting a shell and checking that the app and its data are available.
+Modal uses the VM runtime for every suite. The `resume` suite uses
+[memory snapshots](https://modal.com/docs/guide/sandbox-snapshots#memory-snapshots).
+The sandbox entrypoint starts the app and database so both can survive
+the snapshot. The wake timer includes restoring the VM, getting a shell
+and checking that the app and its data are available.
 
 ## Run it
 
