@@ -18,9 +18,10 @@ export async function resume(box: Sandbox): Promise<Results["resume"]> {
 
   for (let i = 1; i <= CYCLES; i++) {
     const cycle: Cycle = { away_ms: 0, sandbox_ms: null, back_ms: null, restarted: [] };
+    let wake: void | (() => Promise<void>);
     const leaving = now();
     try {
-      await (p.sleepNow ? p.sleepNow(h) : p.stop(h));
+      wake = await (p.sleepNow ? p.sleepNow(h) : p.stop(h));
     } catch (e) {
       if (!(e instanceof Unsupported)) throw e;
       return { ...result, how: null, reason: e.message };
@@ -32,6 +33,7 @@ export async function resume(box: Sandbox): Promise<Results["resume"]> {
     const t0 = now();
     try {
       if (how === "stop") await p.resume(h);
+      else if (wake) await wake();
       cycle.sandbox_ms = await waitReady(box, t0);
       const r = await p.exec(h, `bash ${home}/sbx/up.sh`, 200);
       if (r.exitCode !== 0) throw new Error((r.stdout + r.stderr).slice(-300));

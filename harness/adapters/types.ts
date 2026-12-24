@@ -22,8 +22,8 @@ export interface Adapter {
   /** Keeps the disk. Returns once stopped. */
   stop(h: Handle): Promise<void>;
   resume(h: Handle): Promise<void>;
-  /** Keeps memory. The next request wakes it. */
-  sleepNow?(h: Handle): Promise<void>;
+  /** Keeps memory. Return a wake function if the next request won't wake it automatically. */
+  sleepNow?(h: Handle): Promise<void | (() => Promise<void>)>;
   exec(h: Handle, command: string, timeoutSec?: number): Promise<ExecResult>;
   spawnDetached(h: Handle, command: string): Promise<void>;
   writeFile(h: Handle, path: string, data: Uint8Array, mode?: number): Promise<void>;
