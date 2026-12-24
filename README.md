@@ -15,6 +15,9 @@ pinned to a version. The harness calls each provider's HTTP API directly.
 
 Each run gets a new sandbox, which is deleted afterwards.
 
+Modal uses the VM runtime for every suite. The `resume` suite uses
+[memory snapshots](https://modal.com/docs/guide/sandbox-snapshots#memory-snapshots).
+
 ## Run it
 
 You need Node 26 and Go 1.24.5 or newer.

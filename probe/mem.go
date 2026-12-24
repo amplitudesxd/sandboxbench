@@ -67,7 +67,13 @@ func copyBW(threads int, perThread int, dur time.Duration) float64 {
 func memfillMain(args []string) {
 	// First choice for the OOM killer.
 	os.WriteFile("/proc/self/oom_score_adj", []byte("1000"), 0)
-	target, _ := strconv.ParseInt(args[0], 10, 64)
+	limit, _ := strconv.ParseInt(args[0], 10, 64)
+	pct, cgroup := int64(100), limit // memfill <bytes> has a fixed target
+	if len(args) == 3 {
+		pct, _ = strconv.ParseInt(args[1], 10, 64)
+		cgroup, _ = strconv.ParseInt(args[2], 10, 64)
+	}
+	target := limit * pct / 100
 	const chunk = 256 << 20
 	var done int64
 	var keep [][]byte
@@ -88,17 +94,30 @@ func memfillMain(args []string) {
 		done += sz
 		keep = append(keep, b)
 		fmt.Printf("%d %d\n", done, time.Since(t).Nanoseconds())
+		// Some VMs hotplug RAM as pages are touched. Keep the allocation
+		// live while checking whether there is more guest RAM to test.
+		if done == target && (cgroup == 0 || limit < cgroup) {
+			if next := usableRAM(meminfo()["MemTotal"], cgroup); next > limit {
+				limit = next
+				target = limit * pct / 100
+				fmt.Printf("limit %d\n", limit)
+			}
+		}
 	}
 	fmt.Println("done")
 	_ = keep
 }
 
+func usableRAM(total, cgroup int64) int64 {
+	if cgroup > 0 {
+		return min(total, cgroup)
+	}
+	return total
+}
+
 func runMem(m Machine, threads int, fillPct int, log func(string, ...any)) MemResult {
 	var res MemResult
-	limit := m.MemoryBytes
-	if m.MemoryLimitBytes > 0 && m.MemoryLimitBytes < limit {
-		limit = m.MemoryLimitBytes
-	}
+	limit := usableRAM(m.MemoryBytes, m.MemoryLimitBytes)
 	per := 128 << 20
 	if limit > 0 && int64(per*2*threads) > limit/4 {
 		per = int(limit / 4 / int64(2*threads))
@@ -125,7 +144,8 @@ func runMem(m Machine, threads int, fillPct int, log func(string, ...any)) MemRe
 	self, _ := os.Executable()
 	ctx, cancel := context.WithTimeout(context.Background(), 180*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, self, "memfill", strconv.FormatInt(limit*int64(fillPct)/100, 10))
+	cmd := exec.CommandContext(ctx, self, "memfill",
+		strconv.FormatInt(limit, 10), strconv.Itoa(fillPct), strconv.FormatInt(m.MemoryLimitBytes, 10))
 	out, _ := cmd.StdoutPipe()
 	start := time.Now()
 	if err := cmd.Start(); err != nil {
@@ -143,6 +163,10 @@ func runMem(m Machine, threads int, fillPct int, log func(string, ...any)) MemRe
 		}
 		fs := strings.Fields(line)
 		if len(fs) == 2 {
+			if fs[0] == "limit" {
+				f.LimitBytes, _ = strconv.ParseInt(fs[1], 10, 64)
+				continue
+			}
 			n, _ := strconv.ParseInt(fs[0], 10, 64)
 			ns, _ := strconv.ParseFloat(fs[1], 64)
 			rate := r2(safeDiv(float64(n-prev), ns))
