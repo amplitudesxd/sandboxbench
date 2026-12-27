@@ -18,6 +18,7 @@ const PROVIDERS: Record<string, Omit<Provider, "id">> = {
   luxor: { name: "Luxor", url: "https://luxor.ai", plan: "4 vCPU, 8 GiB", logo: "luxor.svg" },
   modal: { name: "Modal", url: "https://modal.com", plan: "VM, 4 vCPU, 8 GiB", logo: "modal.svg" },
   namespace: { name: "Namespace", url: "https://namespace.so", plan: "Devbox, 4 vCPU, 8 GB", logo: "namespace.svg" },
+  promigence: { name: "Promigence", url: "https://www.promigence.ai", plan: "polyglot, 4 vCPU, 16 GiB", logo: "promigence.svg" },
   railway: { name: "Railway", url: "https://railway.com", plan: "4 vCPU, 8 GB", logo: "railway.png" },
   sprites: { name: "Sprites", url: "https://sprites.dev", plan: "4 CPUs, 8 GiB", logo: "sprites.png" },
   vercel: { name: "Vercel Sandbox", url: "https://vercel.com/docs/vercel-sandbox", plan: "4 vCPU, 8 GB", logo: "vercel.png" },

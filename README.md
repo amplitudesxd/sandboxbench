@@ -3,7 +3,7 @@
 Benchmarks for AI agent sandboxes: real builds, startup time, CPU, disk, network
 and price. The results are at [sandboxben.ch](https://sandboxben.ch).
 
-Every provider gets the same work on 4 vCPU and 8 GB, with every tool and repo
+Every provider gets the same work on 4 vCPU and 8 GB (16 GB on Promigence), with every tool and repo
 pinned to a version. The harness calls each provider's HTTP API directly.
 
 | Suite | What it does | Runs |

@@ -411,7 +411,7 @@ export default function Sandbox({ data }: { data: BoardData }) {
           {bench.note && <p>{bench.note}</p>}
           {bench.runs && <pre tabIndex={0}>{bench.runs.join("\n")}</pre>}
           <h3>Setup</h3>
-          <p>Every provider gets 4 vCPU and 8 GB and runs the same versions of everything. Results are the median of all runs.</p>
+          <p>Every provider gets 4 vCPU and 8 GB (16 GB on Promigence, its smallest size with 4 vCPU) and runs the same versions of everything. Results are the median of all runs.</p>
         </div>
       </dialog>
       <Quote
