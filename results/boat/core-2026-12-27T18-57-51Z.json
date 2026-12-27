@@ -1,0 +1,63 @@
+{
+  "provider": "boat",
+  "suite": "core",
+  "started_at": "2026-12-27T18:57:51Z",
+  "size": "default (4 vCPU / 8 GB)",
+  "region": null,
+  "api": { "create_ms": 574.1, "ready_ms": 1379.5, "delete_ms": 235.2 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 17.6,
+    "machine": {
+      "os": "Ubuntu 24.04.4 LTS",
+      "kernel": "7.0.0-44-generic",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "AMD EPYC 97x4/8004 (Bergamo/Siena, Zen 4c)",
+        "brand": "AMD EPYC",
+        "brand_generic": true,
+        "vendor": "AuthenticAMD",
+        "family": 25,
+        "model": 160,
+        "stepping": 2,
+        "microcode": "0x1000065",
+        "uarch": "Zen 4c",
+        "codename": "Bergamo/Siena",
+        "line": "AMD EPYC 97x4/8004",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 1024,
+        "l3_kb": 16384,
+        "features": ["avx2", "avx512f", "avx512_bf16", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 2.94,
+        "reported_mhz": 2549.964
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 8322523136,
+      "memory_limit_bytes": 7784628224,
+      "swap_bytes": 2147479552,
+      "disk_type": "ext4",
+      "disk_gb": 84.2,
+      "disk_free_gb": 57.31,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 1294.2,
+      "root": false,
+      "sudo": true,
+      "docker": true,
+      "docker_version": "29.7.0",
+      "kvm": true,
+      "systemd": true
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 175.89,
+      "round_ms_min": 149.87,
+      "round_ms_max": 227.38,
+      "parts_ms": { "compress": 64.35, "parse": 31.35, "search": 44.57, "sort": 32.4 },
+      "checksum": 2597509
+    }
+  }
+}
