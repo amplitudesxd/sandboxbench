@@ -83,6 +83,8 @@ export interface Step {
   seconds: number | null;
   /** null where /proc/stat isn't about this sandbox. */
   cpu_pct: { user: number; system: number; iowait: number; steal: number; idle: number } | null;
+  /** In use on average, with the file cache. */
+  memory_gb?: number;
   /** What the provider billed for this step. Only from providers that charge by use. */
   billed?: Usage;
   reason?: string;

@@ -650,6 +650,7 @@ run_docker() {
 V_NODE="" V_PNPM="" V_RUSTC="" V_PYTHON=""
 finish() {
   trap - EXIT INT TERM HUP
+  kill $MEMORY_PID 2>/dev/null
   {
     echo "kernel: $(uname -srm)"
     echo "os: $(. /etc/os-release 2>/dev/null; echo "${PRETTY_NAME:-unknown}")"
@@ -678,11 +679,14 @@ finish() {
 }
 
 QUOTA=$(cpu_quota)
-CPU_STATS=ok FREE_LOW=$(free_mb)
+CPU_STATS=ok FREE_LOW=$(free_mb) MEMORY_PID=
 trap finish EXIT
 trap 'exit 1' INT TERM HUP
 
 check_cpu_stats
+# memory.txt: time, kB in use with the file cache
+while echo "$(now) $(awk '/^MemTotal:/{ t = $2 } /^MemFree:/{ print t - $2 }' /proc/meminfo)"; do sleep 2; done >"$OUT/memory.txt" 2>/dev/null &
+MEMORY_PID=$!
 say "suite start: groups=$GROUPS_WANTED"
 [ "$CPU_STATS" = ok ] || say "CPU shares not available: $CPU_STATS"
 

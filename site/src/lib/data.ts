@@ -172,16 +172,18 @@ const overall: Get = (p) => {
 };
 
 const RUNS = 1000;
-/** Averages over the timed steps. Vercel has no usage per step, so there it's the CPU time we measured. */
+/** Averages over the timed steps. Vercel and Railway have no usage per step, so there it's what we measured. */
 function load(p: string): Load | undefined {
   const { cpuHour, gbHour } = PRICES[p];
   if (!cpuHour) return { cpus: 0, gb: 0 };
-  const ran = results(p, "tasks").flatMap((r) => r.steps).filter((s) => WORK.includes(s.name) && s.status === "ok" && (gbHour ? s.billed : s.cpu_pct));
+  const work = results(p, "tasks").flatMap((r) => r.steps).filter((s) => WORK.includes(s.name) && s.status === "ok");
+  const billed = work.filter((s) => s.billed);
+  const ran = billed.length ? billed : work.filter((s) => s.cpu_pct && (!gbHour || s.memory_gb));
   const sum = (get: (s: Step) => number) => ran.reduce((a, s) => a + get(s), 0);
   const time = sum((s) => s.seconds!);
   if (!time) return undefined;
   const cpu = (s: Step) => s.billed?.cpu_s ?? (s.seconds! * CPUS * (s.cpu_pct!.user + s.cpu_pct!.system)) / 100;
-  return { cpus: sum(cpu) / time, gb: sum((s) => s.billed?.memory_gb_s ?? 0) / time };
+  return { cpus: sum(cpu) / time, gb: sum((s) => s.billed?.memory_gb_s ?? s.seconds! * (s.memory_gb ?? 0)) / time };
 }
 const noPrice = unavailable("not listed", "No public price for this size.");
 const runCost: Get = (p) => {
@@ -236,7 +238,7 @@ const BENCHES: Bench[] = [
     main: measure("cost", "1,000 runs", "$", 2, runCost),
     more: [measure("hour", "Price per hour", "$", 3, hourPrice)],
     what: `Cost of running the whole benchmark 1,000 times with 4 vCPU and 8 GB. Prices are from ${checked}.`,
-    note: "Cost is the price per hour multiplied by the SandboxBench time. Modal, Sprites and Vercel Sandbox charge for what you use, so their price per hour is the average while the benchmark ran. It's based on the usage Modal and Sprites billed us for, and on the CPU time we measured on Vercel Sandbox. Namespace bills by the minute, so its cost is the average of its runs. Free credits, discounts and storage while running aren't included. Anything you use counts towards the monthly minimum.",
+    note: "Cost is the price per hour multiplied by the SandboxBench time. Modal, Railway, Sprites and Vercel Sandbox charge for what you use, so their price per hour is the average while the benchmark ran. It's based on the usage Modal and Sprites billed us for, on the CPU time we measured on Vercel Sandbox, and on the CPU time and memory we measured on Railway. Namespace bills by the minute, so its cost is the average of its runs. Free credits, discounts and storage while running aren't included. Anything you use counts towards the monthly minimum.",
   },
   {
     id: "shell",
