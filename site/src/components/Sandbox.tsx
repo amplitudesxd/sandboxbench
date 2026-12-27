@@ -52,10 +52,10 @@ export default function Sandbox({ data }: { data: BoardData }) {
   }, []);
   const some = useMemo(() => (shown ? data : { ...data, providers: data.providers.filter((p) => !p.invite) }), [data, shown]);
   // Starts over with the other boxes, and picks up where it was from the address.
-  return <Board key={String(shown)} data={some} invited={invited} shown={shown} still={clicked.current} flip={() => { clicked.current = true; setShown(!shown); }} />;
+  return <Board key={String(shown)} data={some} invited={invited.length > 0} shown={shown} still={clicked.current} flip={() => { clicked.current = true; setShown(!shown); }} />;
 }
 
-function Board({ data, invited, shown, still: moved, flip }: { data: BoardData; invited: BoardData["providers"]; shown: boolean; still: boolean; flip: () => void }) {
+function Board({ data, invited, shown, still: moved, flip }: { data: BoardData; invited: boolean; shown: boolean; still: boolean; flip: () => void }) {
   const { providers, benches } = data;
   const [sel, setSel] = useState<Sel>({ bench: benches[0].id, steps: [] });
   const [picks, setPicks] = useState<string[]>([]);
@@ -258,8 +258,7 @@ function Board({ data, invited, shown, still: moved, flip }: { data: BoardData; 
     race.current!.wake();
   };
 
-  const names = list.format(invited.map((p) => p.name));
-  const without = !shown && invited.length > 0 && picks.length < 2 ? `, not counting ${names} (invite-only)` : "";
+  const without = !shown && invited && picks.length < 2 ? ", not counting invite-only providers" : "";
   const m = plan.measure;
   const best = plan.lanes.find((l) => l.id === plan.best[0])?.value ?? 0;
   const pair = picks.length <= 2 ? picks : [];
@@ -278,6 +277,7 @@ function Board({ data, invited, shown, still: moved, flip }: { data: BoardData; 
     <div class="links">
       <button type="button" onClick={() => about.current?.showModal()}>How it's tested</button>
       <a href="/data.json">Raw data</a>
+      {invited && <button type="button" onClick={flip}>{shown ? "Hide" : "Show"} invite-only</button>}
     </div>
   );
   const heads = pair.length > 0 && (
@@ -346,7 +346,7 @@ function Board({ data, invited, shown, still: moved, flip }: { data: BoardData; 
 
       <div class="head">
         <h2 ref={head} aria-live="polite"><span>{title}</span></h2>
-        <p class="what">{!sel.by && bench.what?.replace(/(\d) (?=GB|vCPU)/g, "$1\u00a0")} {m.better === "high" ? "Higher" : "Lower"} is better.{invited.length > 0 && <> {names} {invited.length > 1 ? "are" : "is"} invite-only. <button type="button" onClick={flip}>{shown ? "Hide" : "Show"} {invited.length > 1 ? "them" : "it"}</button></>}</p>
+        <p class="what">{!sel.by && bench.what?.replace(/(\d) (?=GB|vCPU)/g, "$1\u00a0")} {m.better === "high" ? "Higher" : "Lower"} is better.</p>
         {view === "sand" && (
           <div class="chips" role="group" aria-label="What to measure">
             {bench.steps?.map((s, i) => (

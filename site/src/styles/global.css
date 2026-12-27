@@ -79,7 +79,6 @@
   .head h2 { grid-area: title; container-type: inline-size; display: grid; align-items: end; height: clamp(44px, 5.6vw, 92px); font-weight: 900; font-stretch: 118%; line-height: 1.1; letter-spacing: -.035em; white-space: nowrap; }
   .head h2 span { justify-self: start; font-size: calc(clamp(40px, 5.1vw, 84px) * var(--fit, .7)); }
   .what { grid-area: what; align-self: center; color: var(--color-pale); text-wrap: balance; }
-  .what button { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .chips { grid-area: chips; display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0 0 6px -9px; min-height: 30px; }
   .chips button { display: flex; align-items: center; gap: 7px; padding: 4px 9px; font-weight: 700; font-stretch: 88%; border-radius: 3px; }
   .chips i { width: 13px; height: 13px; }
@@ -192,7 +191,7 @@
   .yes svg { display: inline; width: 13px; height: 13px; margin-right: 5px; stroke-width: 5; color: #4cf0a8; }
   .no { font-weight: 500; color: var(--color-pale); }
   .links a { color: #fff; }
-  .links { display: flex; gap: 18px; padding: 10px 10px 0; margin-top: auto; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 10px 0; margin-top: auto; }
   .links button { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
   .sheet { grid-area: sheet; min-height: 0; overflow: auto; margin: 8px -28px 0; padding: 0 28px 0 18px; scrollbar-width: thin; scrollbar-color: #ffffff60 transparent; }
