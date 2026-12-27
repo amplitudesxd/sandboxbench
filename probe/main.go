@@ -43,7 +43,7 @@ func runSpawn(n int) Dist {
 }
 
 func main() {
-	if len(os.Args) > 2 && os.Args[1] == "memfill" {
+	if len(os.Args) > 3 && os.Args[1] == "memfill" {
 		memfillMain(os.Args[2:])
 		return
 	}
