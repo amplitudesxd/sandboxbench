@@ -1,0 +1,58 @@
+{
+  "provider": "beam",
+  "suite": "core",
+  "started_at": "2026-12-27T18:53:46Z",
+  "size": "4 vCPU / 8 GiB",
+  "region": null,
+  "api": { "create_ms": 41.7, "ready_ms": 366.2, "delete_ms": 49.6 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 10.3,
+    "machine": {
+      "os": "Ubuntu 22.04.5 LTS",
+      "kernel": "4.19.0-gvisor",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "Intel(R) Xeon(R) Platinum 8488C (Sapphire Rapids, Golden Cove)",
+        "brand": "Intel(R) Xeon(R) Platinum 8488C",
+        "brand_generic": false,
+        "vendor": "GenuineIntel",
+        "family": 6,
+        "model": 143,
+        "stepping": 0,
+        "uarch": "Golden Cove",
+        "codename": "Sapphire Rapids",
+        "line": "Intel Xeon Scalable, 4th gen",
+        "features": ["avx2", "avx512f", "amx_tile", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 3.79,
+        "reported_mhz": 3132.157
+      },
+      "cpus_visible": 96,
+      "cpus_usable": 4,
+      "cpu_quota": 4,
+      "memory_bytes": 8589934592,
+      "memory_limit_bytes": 8589934592,
+      "swap_bytes": 0,
+      "disk_type": "9p",
+      "disk_gb": 2131.04,
+      "disk_free_gb": 1682.19,
+      "cgroup_version": 1,
+      "clocksource": "",
+      "uptime_s": 4.56,
+      "root": true,
+      "sudo": false,
+      "docker": false,
+      "kvm": false,
+      "systemd": false
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 121.53,
+      "round_ms_min": 112.53,
+      "round_ms_max": 132.62,
+      "parts_ms": { "compress": 46.49, "parse": 22.98, "search": 30.43, "sort": 20.21 },
+      "checksum": 2597509
+    }
+  }
+}
