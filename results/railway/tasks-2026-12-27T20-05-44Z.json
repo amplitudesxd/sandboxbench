@@ -1,0 +1,43 @@
+{
+  "provider": "railway",
+  "suite": "tasks",
+  "started_at": "2026-12-27T20:05:44Z",
+  "size": "4 vCPU / 8 GB",
+  "region": "us-east4-eqdc4a",
+  "api": { "create_ms": 3655.4, "ready_ms": 4731.9, "delete_ms": 162.7 },
+  "result": {
+    "finished": false,
+    "steps": [
+      { "name": "shell_outside", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "shell_inside did not succeed" },
+      { "name": "setup_rust", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "rust_clone", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "rust_fetch", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "rust_build", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "setup_uv", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "setup_postgres", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "django_clone", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "django_install", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "postgres_start", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "postgres_load", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "django_test", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "docker_build", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "web_install", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "web_dev", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "web_edit", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "setup_browser", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "web_screenshot", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "web_build", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "setup_node", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "vue_clone", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "vue_install", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "vue_typecheck", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "vue_test", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "vue_build", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "vue_reinstall", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "shell_prepare", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" },
+      { "name": "shell_inside", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "the sandbox stopped answering before this step" }
+    ],
+    "commands": { "inside_ms": [], "outside_ms": [], "retries": 0 },
+    "machine": {}
+  }
+}
