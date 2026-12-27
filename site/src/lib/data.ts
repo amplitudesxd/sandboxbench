@@ -34,6 +34,8 @@ export interface Missing {
   text: string;
 }
 export interface BoardData {
+  /** When the newest run started. */
+  updated: string | null;
   providers: Provider[];
   benches: BenchData[];
   facts: { label: string; values: Record<string, string | boolean | null> }[];
@@ -359,7 +361,7 @@ const BENCHES: Bench[] = [
 const CITY: Record<string, string> = {
   AMS: "Amsterdam", ARN: "Stockholm", ATL: "Atlanta", BOM: "Mumbai", CDG: "Paris", CMH: "Columbus", DEN: "Denver", DFW: "Dallas", DUB: "Dublin", EWR: "Newark", FRA: "Frankfurt",
   GRU: "São Paulo", HEL: "Helsinki", HKG: "Hong Kong", IAD: "Washington DC", IAH: "Houston", ICN: "Seoul", LAX: "Los Angeles", LHR: "London", MAD: "Madrid", MIA: "Miami",
-  MRS: "Marseille", MUC: "Munich", NRT: "Tokyo", ORD: "Chicago", PDX: "Portland", PHX: "Phoenix", SEA: "Seattle", SIN: "Singapore", SJC: "San Jose", SYD: "Sydney", WAW: "Warsaw", YYZ: "Toronto",
+  MRS: "Marseille", MUC: "Munich", NRT: "Tokyo", ORD: "Chicago", PDX: "Portland", PHX: "Phoenix", SEA: "Seattle", SIN: "Singapore", SJC: "San Jose", STL: "St. Louis", SYD: "Sydney", WAW: "Warsaw", YYZ: "Toronto",
 };
 const REGION: Record<string, string> = { eu: "Europe", us: "United States" };
 function location(p: string): string | null {
@@ -395,6 +397,7 @@ function problems(p: string): string[] {
 export function boardData(): BoardData {
   const perProvider = <T>(get: (p: string) => T) => Object.fromEntries(ids.map((p) => [p, get(p)])) as Record<string, T>;
   return {
+    updated,
     providers,
     benches: BENCHES.map(({ parts: of, more = [], main, ...bench }) => {
       const rest = [...(of ?? []), ...more];
