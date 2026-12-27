@@ -238,7 +238,7 @@ const BENCHES: Bench[] = [
     main: measure("cost", "1,000 runs", "$", 2, runCost),
     more: [measure("hour", "Price per hour", "$", 3, hourPrice)],
     what: `Cost of running the whole benchmark 1,000 times with 4 vCPU and 8 GB. Prices are from ${checked}.`,
-    note: "Cost is the price per hour multiplied by the SandboxBench time. Modal, Railway, Sprites and Vercel Sandbox charge for what you use, so their price per hour is the average while the benchmark ran. It's based on the usage Modal and Sprites billed us for, on the CPU time we measured on Vercel Sandbox, and on the CPU time and memory we measured on Railway. Namespace bills by the minute, so its cost is the average of its runs. Free credits, discounts and storage while running aren't included. Anything you use counts towards the monthly minimum.",
+    note: "Cost is the price per hour multiplied by the SandboxBench time. Daytona, Modal, Railway, Sprites and Vercel Sandbox charge for what you use, so their price per hour is the average while the benchmark ran. It's based on the usage Daytona, Modal and Sprites billed us for, on the CPU time we measured on Vercel Sandbox, and on the CPU time and memory we measured on Railway. Namespace bills by the minute, so its cost is the average of its runs. Free credits, discounts and storage while running aren't included. Anything you use counts towards the monthly minimum.",
   },
   {
     id: "shell",
@@ -323,7 +323,7 @@ const BENCHES: Bench[] = [
     label: "Sleep and resume",
     main: measure("back", "Time to working app", "s", 1, back),
     what: "Time to get a Next.js app and Postgres running again after 2 minutes asleep or stopped.",
-    note: `We use sleep if the provider keeps memory, and stop if it doesn't.${restarted.length ? ` ${new Intl.ListFormat("en").format(restarted)} had to start the app again, which is included in the time.` : ""}`,
+    note: `We use sleep if the provider keeps memory, and stop if it doesn't.${restarted.length ? ` ${new Intl.ListFormat("en").format(restarted)} had to start the app again, which is included in the time.` : ""} Daytona can only pause its persistent sandboxes, which have a slower disk, so it uses one here and a normal one everywhere else.`,
   },
   {
     id: "disk",
