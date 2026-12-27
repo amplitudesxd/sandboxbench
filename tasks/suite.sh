@@ -445,7 +445,8 @@ task_setup_postgres() {
     curl -fsSL "https://github.com/theseus-rs/postgresql-binaries/releases/download/$PG/postgresql-$PG-$(uname -m)-unknown-linux-$LIBC.tar.gz" | tar -xzo -C "$PGROOT" --strip-components=1 &&
     mkdir "$PGROOT/data" || return 1
   if [ "$(id -u)" = 0 ]; then chown 65534:65534 "$PGROOT/data" || return 1; fi
-  "$PGROOT/bin/postgres" --version
+  # Its own libstdc++ needs glibc 2.36.
+  "$PGROOT/bin/postgres" --version || { rm -f "$PGROOT"/lib/libstdc++.so* && "$PGROOT/bin/postgres" --version; }
 }
 task_postgres_start() {
   (cd "$PGROOT" && as_pg "$PGROOT/bin/initdb" -D "$PGROOT/data" -U postgres --auth=trust --no-locale -E UTF8) && pg_up && sql -c 'select version()'

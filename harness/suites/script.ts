@@ -23,8 +23,8 @@ export interface Finished {
 }
 
 export async function runScript({ p, h, log }: Sandbox, groups: string[]): Promise<Finished> {
-  // Some images set HOME to nothing or to a folder we can't write to.
-  const home = (await p.exec(h, 'if [ -n "$HOME" ] && mkdir -p "$HOME" 2>/dev/null && [ -w "$HOME" ]; then cd "$HOME" && pwd; else mkdir -p /tmp/sbx-home && echo /tmp/sbx-home; fi', 30)).stdout.trim().replace(/\/$/, "");
+  // Some images set HOME to nothing or to a folder we can't write to. SWC refuses a /tmp without the sticky bit.
+  const home = (await p.exec(h, 'if [ -n "$HOME" ] && mkdir -p "$HOME" 2>/dev/null && [ -w "$HOME" ]; then cd "$HOME" && pwd; else d=/tmp/sbx-home; [ ! -k /tmp ] && [ -w / ] && d=/sbx-home; mkdir -p $d && echo $d; fi', 30)).stdout.trim().replace(/\/$/, "");
   const out = `${home}/sbx-tasks`;
   const files = ["session.txt", ...filesUnder("webapp")];
   const upload = (to: string, name: string, mode?: number) => p.writeFile(h, `${home}/${to}`, new TextEncoder().encode(taskFile(name)), mode);
