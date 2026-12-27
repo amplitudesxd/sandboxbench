@@ -41,9 +41,8 @@ const { api } = await withSandbox(p, "check", logger(p.name), async ({ h }) => {
 
   if (p.sleepNow) {
     await p.exec(h, "echo x > /dev/shm/m", 30);
-    const wake = await p.sleepNow(h);
+    await p.sleepNow(h);
     console.log("status", await p.status(h));
-    if (wake) await wake();
     check("sleepNow keeps memory", (await p.exec(h, "cat /dev/shm/m", 60)).stdout === "x\n");
   }
   try {

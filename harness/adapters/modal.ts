@@ -86,10 +86,7 @@ interface State {
   router: string;
   /** Not in the handle, so it can't be logged. */
   jwt: string;
-  timeoutSecs: number;
-  images: string[];
-  memorySnapshots: string[];
-  snapshotEnabled: boolean;
+  snapshots: string[];
   stopped: boolean;
 }
 const states = new WeakMap<Handle, State>();
@@ -100,24 +97,24 @@ function stateOf(h: Handle): State {
   return s;
 }
 
-async function start(name: string, image: string, timeoutSecs: number, snapshotEnabled: boolean) {
+async function start(name: string, image: string, timeoutSecs: number) {
   // Modal's default requests, so it bills what is used, with the same limits as everyone else.
-  // With a 4,000 millicore limit the guest exposes four CPUs.
+  // Requests count cores, limits count vCPUs.
   const resources = pb([2, 128], [3, 125], [5, 8192], [7, 4000]); // memory, CPU, memory max, CPU max
   const definition = pb(
     [3, image],
     [5, resources],
     [7, timeoutSecs],
     [22, pb([1, 1])],
-    [24, snapshotEnabled || undefined],
+    [24, true],
     [28, "vm"],
     [30, name],
   );
   // Not retried, or a second sandbox could be left behind.
-  return sandboxAccess(await control("SandboxCreateV2", pb([1, appId], [2, definition])));
+  return started(await control("SandboxCreateV2", pb([1, appId], [2, definition])));
 }
 
-function sandboxAccess(r: Message) {
+function started(r: Message) {
   const access = r.msg(5);
   return { id: r.str(1), taskId: r.str(3), jwt: access.str(1), router: access.str(2) };
 }
@@ -213,13 +210,8 @@ async function run(h: Handle, argv: string[], timeoutSec: number, input?: Uint8A
   return { exitCode, stdout, stderr };
 }
 
-// The harness may retry destroy after a partial cleanup.
-async function remove(method: string, id: string) {
-  try {
-    await retrying(() => control(method, pb([1, id])));
-  } catch (e) {
-    if (!(e instanceof GrpcError && e.status === 404)) throw e;
-  }
+async function terminate(id: string) {
+  await retrying(() => control("SandboxTerminateV2", pb([1, id])));
 }
 
 export const modal: Adapter = {
@@ -230,10 +222,9 @@ export const modal: Adapter = {
     const name = uniqueName(label);
     // The default life is 5 min, busy or not.
     const timeoutSecs = 80 * 60;
-    const snapshotEnabled = label === "resume" || label === "check";
-    const { id, ...access } = await start(name, imageId, timeoutSecs, snapshotEnabled);
-    const h: Handle = { id, name };
-    states.set(h, { ...access, timeoutSecs, images: [], memorySnapshots: [], snapshotEnabled, stopped: false });
+    const { id, ...access } = await start(name, imageId, timeoutSecs);
+    const h: Handle = { id };
+    states.set(h, { ...access, snapshots: [], stopped: false });
     return h;
   },
 
@@ -264,51 +255,27 @@ export const modal: Adapter = {
     return { state: s.str(2) };
   },
 
-  // A memory snapshot terminates the sandbox. Restore it only after the timed wake starts.
-  async sleepNow(h) {
-    const s = stateOf(h);
-    const r = await router(h, "TaskSnapshotMemory", pb([1, s.taskId], [2, randomUUID()]), { timeoutMs: 300_000 });
-    const snapshot = r.str(1);
-    if (!snapshot) throw new Error("modal sleep: no memory snapshot was returned");
-    s.memorySnapshots.push(snapshot);
-    s.stopped = true;
-    return async () => {
-      // name=None: an immediate restore can race with release of the old sandbox's name.
-      const { id, ...access } = sandboxAccess(await control("SandboxRestoreV2", pb([1, snapshot], [3, 1])));
-      h.id = id;
-      Object.assign(s, access, { stopped: false });
-    };
-  },
-
-  // Disk-only stop and resume.
+  // Modal can't stop a sandbox: snapshot its memory, which ends it, then start a new one from that.
   async stop(h) {
     const s = stateOf(h);
-    const r = await router(h, "TaskSnapshotFilesystem", pb([1, s.taskId], [2, randomUUID()], [3, 24 * HOUR]), { timeoutMs: 300_000 });
+    const r = await router(h, "TaskSnapshotMemory", pb([1, s.taskId], [2, randomUUID()]), { timeoutMs: 300_000 });
     if (!r.str(1)) throw new Error("modal stop: no snapshot was returned");
-    s.images.push(r.str(1));
-    await remove("SandboxTerminateV2", h.id);
+    s.snapshots.push(r.str(1));
     s.stopped = true;
-    for (let i = 0; i < 120; i++) {
-      if ((await this.status(h)).state === "terminated") return;
-      await sleep(500);
-    }
-    throw new Error("modal: sandbox did not terminate within 1 min");
   },
 
   async resume(h) {
     const s = stateOf(h);
-    const snapshot = s.images.at(-1);
+    const snapshot = s.snapshots.at(-1);
     if (!snapshot) throw new Error("modal resume: the sandbox was never stopped, so there is no disk to start from");
-    const { id, ...access } = await start(String(h.name), snapshot, s.timeoutSecs, s.snapshotEnabled);
+    const { id, ...access } = started(await control("SandboxRestoreV2", pb([1, snapshot], [3, 1])));
     h.id = id;
     Object.assign(s, access, { stopped: false });
   },
 
   async destroy(h) {
-    const s = stateOf(h);
-    if (!s.stopped) await remove("SandboxTerminateV2", h.id);
-    for (const snapshot of s.memorySnapshots.toReversed()) await remove("SandboxSnapshotDelete", snapshot);
-    for (const image of s.images) await remove("ImageDelete", image);
+    await terminate(h.id);
+    for (const snapshot of states.get(h)?.snapshots ?? []) await retrying(() => control("SandboxSnapshotDelete", pb([1, snapshot])));
   },
 
   async usage(h, from, to) {
