@@ -30,6 +30,7 @@ export const PRICES: Record<string, Price> = {
   instabox: { hour: CPUS * 0.004 + GB * 0.00225, monthly: 20, stopped: 0.08, source: "https://instabox.sh/docs/account/pricing" },
   luxor: { hour: (CPUS * 0.000014 + GB * 0.0000045) * 3600, stopped: 0.2, source: "https://luxor.ai/docs/pricing" },
   namespace: { hour: 0.004 * 60, minutes: true, stopped: "not listed", source: "https://namespace.so/pricing" },
+  railway: { hour: 0, cpuHour: 0.000926 * 60, gbHour: 0.000463 * 60, monthly: 5, stopped: 0, source: "https://docs.railway.com/sandboxes#pricing" },
   beam: { hour: CPUS * 0.05 + GB * 0.01, monthly: 20, stopped: 0, source: "https://www.beam.cloud/pricing" },
 };
 

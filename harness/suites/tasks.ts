@@ -20,6 +20,8 @@ export async function tasks(box: Sandbox): Promise<Results["tasks"]> {
   const { finished, steps, running, why, home, read } = await runScript(box, Object.keys(GROUPS));
   if (!finished) log(`the suite did not finish: ${why}`);
 
+  addMemory(steps, await read("memory.txt"));
+
   const commands: Results["tasks"]["commands"] = {
     inside_ms: (await read("session.tsv")).split("\n").filter(Boolean).map((line) => Number(line.split("\t")[2])),
     outside_ms: [],
@@ -46,6 +48,18 @@ export async function tasks(box: Sandbox): Promise<Results["tasks"]> {
   mkdirSync(join(ROOT, "logs"), { recursive: true });
   writeFileSync(join(ROOT, "logs", `${p.name}-tasks-${new Date().toISOString().slice(0, 19).replaceAll(":", "-")}.log`), await read("log.txt"));
   return { finished, steps, commands, machine: parseFacts(await read("machine.txt")) };
+}
+
+function addMemory(steps: Step[], text: string) {
+  const samples = text.split("\n").map((line) => line.split(" ").map(Number)).filter(([at, kb]) => at && kb);
+  for (const s of steps) {
+    if (!samples.length || !s.cpu_pct || !s.started_at || !s.seconds) continue;
+    const from = Date.parse(s.started_at) / 1000;
+    const during = samples.filter(([at]) => at >= from && at <= from + s.seconds!);
+    // A short step may fall between two.
+    if (!during.length) during.push(samples.reduce((a, b) => (Math.abs(b[0] - from) < Math.abs(a[0] - from) ? b : a)));
+    s.memory_gb = Math.round((during.reduce((sum, [, kb]) => sum + kb, 0) / during.length / 1024 ** 2) * 100) / 100;
+  }
 }
 
 async function sendCommands({ p, h, log }: Sandbox, home: string, times: Results["tasks"]["commands"]): Promise<number> {
