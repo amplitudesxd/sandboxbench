@@ -1,0 +1,55 @@
+{
+  "provider": "beam",
+  "suite": "core",
+  "started_at": "2026-12-27T13:25:44Z",
+  "size": "4 vCPU / 8 GiB",
+  "region": null,
+  "api": { "create_ms": 44, "ready_ms": 428.3, "delete_ms": 50.8 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 6.4,
+    "machine": {
+      "os": "Ubuntu 22.04.5 LTS",
+      "kernel": "4.19.0-gvisor",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "AMD Ryzen 9 9950X 16-Core Processor",
+        "brand": "AMD Ryzen 9 9950X 16-Core Processor",
+        "brand_generic": false,
+        "vendor": "AuthenticAMD",
+        "family": 191,
+        "model": 68,
+        "stepping": 0,
+        "features": ["avx2", "avx512f", "avx512_vp2intersect", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 5.8,
+        "reported_mhz": 5795.098
+      },
+      "cpus_visible": 32,
+      "cpus_usable": 4,
+      "cpu_quota": 4,
+      "memory_bytes": 8589934592,
+      "memory_limit_bytes": 8589934592,
+      "swap_bytes": 0,
+      "disk_type": "9p",
+      "disk_gb": 4024.88,
+      "disk_free_gb": 806.7,
+      "cgroup_version": 1,
+      "clocksource": "",
+      "uptime_s": 12.68,
+      "root": true,
+      "sudo": false,
+      "docker": false,
+      "kvm": false,
+      "systemd": false
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 74.36,
+      "round_ms_min": 67.27,
+      "round_ms_max": 86.9,
+      "parts_ms": { "compress": 29.2, "parse": 11.87, "search": 20.2, "sort": 11.83 },
+      "checksum": 2597509
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "provider": "beam",
+  "suite": "tasks",
+  "started_at": "2026-12-27T13:17:41Z",
+  "size": "4 vCPU / 8 GiB",
+  "region": null,
+  "api": { "create_ms": 47.8, "ready_ms": 456, "delete_ms": 48.5 },
+  "result": {
+    "finished": true,
+    "steps": [
+      { "name": "setup_base", "status": "ok", "started_at": "2026-12-27T13:17:53.393Z", "seconds": 0.09, "cpu_pct": null },
+      { "name": "setup_rust", "status": "ok", "started_at": "2026-12-27T13:17:53.504Z", "seconds": 5.31, "cpu_pct": null },
+      { "name": "rust_clone", "status": "ok", "started_at": "2026-12-27T13:17:58.842Z", "seconds": 0.58, "cpu_pct": null },
+      { "name": "rust_fetch", "status": "ok", "started_at": "2026-12-27T13:17:59.445Z", "seconds": 0.64, "cpu_pct": null },
+      { "name": "rust_build", "status": "ok", "started_at": "2026-12-27T13:18:00.109Z", "seconds": 13.02, "cpu_pct": null },
+      { "name": "setup_uv", "status": "ok", "started_at": "2026-12-27T13:18:13.374Z", "seconds": 5.04, "cpu_pct": null },
+      {
+        "name": "setup_postgres",
+        "status": "failed",
+        "started_at": "2026-12-27T13:18:18.447Z",
+        "seconds": 3.77,
+        "cpu_pct": null,
+        "reason": "exit 1: /sbx-pg/bin/postgres: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.36' not found (required by /sbx-pg/bin/../lib/libstdc++.so.6)"
+      },
+      { "name": "django_clone", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "setup_postgres did not succeed" },
+      { "name": "django_install", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "setup_postgres did not succeed" },
+      { "name": "postgres_start", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "setup_postgres did not succeed" },
+      { "name": "postgres_load", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "setup_postgres did not succeed" },
+      { "name": "django_test", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "setup_postgres did not succeed" },
+      { "name": "docker_build", "status": "unavailable", "seconds": null, "cpu_pct": null, "reason": "Docker is not in the image" },
+      { "name": "setup_node", "status": "ok", "started_at": "2026-12-27T13:18:22.838Z", "seconds": 8.57, "cpu_pct": null },
+      { "name": "web_install", "status": "ok", "started_at": "2026-12-27T13:18:31.436Z", "seconds": 5.03, "cpu_pct": null },
+      { "name": "web_dev", "status": "ok", "started_at": "2026-12-27T13:18:36.496Z", "seconds": 3.02, "cpu_pct": null },
+      { "name": "web_edit", "status": "ok", "started_at": "2026-12-27T13:18:39.543Z", "seconds": 0.06, "cpu_pct": null },
+      { "name": "setup_browser", "status": "ok", "started_at": "2026-12-27T13:18:39.638Z", "seconds": 33.36, "cpu_pct": null },
+      { "name": "web_screenshot", "status": "ok", "started_at": "2026-12-27T13:19:13.025Z", "seconds": 0.94, "cpu_pct": null },
+      { "name": "web_build", "status": "ok", "started_at": "2026-12-27T13:19:14.019Z", "seconds": 6.66, "cpu_pct": null },
+      { "name": "vue_clone", "status": "ok", "started_at": "2026-12-27T13:19:21.737Z", "seconds": 0.79, "cpu_pct": null },
+      { "name": "vue_install", "status": "ok", "started_at": "2026-12-27T13:19:22.559Z", "seconds": 5.24, "cpu_pct": null },
+      { "name": "vue_typecheck", "status": "ok", "started_at": "2026-12-27T13:19:27.825Z", "seconds": 8.24, "cpu_pct": null },
+      { "name": "vue_test", "status": "ok", "started_at": "2026-12-27T13:19:36.122Z", "seconds": 28.93, "cpu_pct": null },
+      {
+        "name": "vue_build",
+        "status": "failed",
+        "started_at": "2026-12-27T13:20:05.085Z",
+        "seconds": 0.8,
+        "cpu_pct": null,
+        "reason": "exit 1: - /tmp/sbx-home/sbx-work/vue/node_modules/.pnpm/@swc+core@1.16.31/node_modules/@swc/core/index.js,Error: SWC native addon: user cache failed: validate cache root /tmp/sbx-home/.cache: cache root has a"
+      },
+      { "name": "vue_reinstall", "status": "skipped", "seconds": null, "cpu_pct": null, "reason": "vue_build did not succeed" },
+      { "name": "shell_prepare", "status": "ok", "started_at": "2026-12-27T13:20:06.035Z", "seconds": 0.1, "cpu_pct": null },
+      { "name": "shell_inside", "status": "ok", "started_at": "2026-12-27T13:20:06.172Z", "seconds": 22.2, "cpu_pct": null },
+      { "name": "shell_outside", "status": "ok", "seconds": 62.11, "cpu_pct": null }
+    ],
+    "commands": {
+      "inside_ms": [10.1, 5, 5.2, 5.9, 6.3, 8.7, 14, 8.5, 7.1, 8.1, 5.9, 7.2, 6.6, 5.7, 30.4, 5.3, 5.8, 5.8, 11.8, 6.1, 19.5, 3.7, 3.9, 4.8, 4.4, 5.3, 3.8, 3.8, 5.1, 4, 892.3, 6, 13.7, 6.2, 5.6, 5.9, 21.1, 5.8, 4.6, 926.1, 4.9, 5.9, 5.2, 6.3, 4.1, 484.2, 1220, 8.3, 12.5, 6, 19.3, 4.1, 5.2, 3.7, 893.3, 4.1, 4.6, 5.9, 4.2, 4.1, 6.6, 939.9, 4.6, 4.3, 3.9, 4.9, 5.3, 972.3, 6.2, 6.4, 3.9, 4.6, 6.6, 4.4, 6.3, 4.5, 5.8, 6.8, 4.2, 4.1, 3.9, 4.3, 5.9, 4.8, 4.7, 4.5, 931.3, 7.1, 23.1, 4.4, 4.2, 4.1, 6.1, 11.3, 4.3, 3.7, 1005.8, 6.2, 4.1, 7.3, 131.4, 6.2, 4.5, 5.9, 14.5, 5.9, 4.5, 4.6, 4.6, 4.6, 4.4, 4.2, 4.6, 6.1, 3.8, 4.2, 4.9, 3.5, 4.9, 4.6, 4.2, 4, 4.1, 4.5, 4.2, 5.9, 4, 6.6, 977.1, 4, 4, 234.7, 656.1, 8128.4, 2013.5, 4.4, 4, 3.9, 8.1, 6.9, 5.3, 4.8, 5.4, 3.5, 11.1, 5.1, 5.4, 429.5, 7.8, 6],
+      "outside_ms": [286.3, 287.8, 285.4, 285, 286.7, 287.7, 286.8, 285.8, 286.9, 285.4, 286.9, 287.3, 287, 286.5, 387.6, 287.3, 286.9, 285.9, 285.8, 285.6, 289.9, 288.5, 285.9, 285.7, 287.7, 285.7, 287.8, 285, 284.1, 215.4, 1221, 285.2, 286.2, 291, 289, 230.4, 290.2, 287.8, 215.5, 1215.3, 286, 285.3, 213.6, 285.7, 215.4, 875, 1559.4, 285.7, 289.8, 290.5, 295.2, 214.6, 288.8, 216.1, 1403.2, 287.3, 216.8, 284.7, 215, 216.6, 286.6, 1391.7, 216.6, 214.7, 285.9, 214.4, 214.5, 1218.3, 287, 314.1, 286.7, 285.8, 285.8, 286.1, 286.7, 285.7, 286.3, 287.2, 288.3, 287.3, 216.5, 216.7, 288.9, 220.1, 218.3, 288.2, 1660.3, 272.5, 284.8, 203.1, 204.1, 207.7, 274.8, 272.4, 202.9, 204.7, 1515.9, 203.3, 268.8, 270.2, 206.6, 270.3, 206.5, 273.3, 273.2, 272.9, 205.5, 204.9, 203.5, 204.1, 234.4, 203.8, 273.3, 269.9, 203.6, 201.9, 203.3, 274.2, 203.5, 275.7, 203.8, 202.8, 203.8, 207.4, 202.6, 270.4, 279.5, 269.5, 1512.8, 272, 268.8, 502.6, 845.4, 8733.9, 2871.4, 268.6, 202.2, 205.2, 202.1, 269.9, 276.9, 270.4, 268.1, 268.7, 210.2, 270, 270, 674.8, 203.1, 268.9],
+      "retries": 0
+    },
+    "machine": {
+      "kernel": "Linux 4.19.0-gvisor x86_64",
+      "os": "Ubuntu 22.04.5 LTS",
+      "libc": "gnu",
+      "disk_type": "9p",
+      "user": "root",
+      "root_through": "root",
+      "nproc": 4,
+      "cpu_quota": 4,
+      "memory_limit_bytes": 8589934592,
+      "memory_bytes": 8589934592,
+      "cpu_stats": "/proc/stat covers 32 CPUs, but the sandbox can use 4",
+      "installed_packages": null,
+      "node": "v24.22.1",
+      "pnpm": "12.29.0",
+      "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+      "python": null,
+      "docker": null,
+      "work_bytes": 178934216,
+      "disk_free_low_mb": 767660
+    }
+  }
+}
