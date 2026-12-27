@@ -18,7 +18,8 @@ const GB = 8;
 export const PRICES: Record<string, Price> = {
   boat: { hour: 0.036, monthly: 20, stopped: 0, source: "https://docs.boat.dev/pricing" },
   e2b: { hour: (CPUS * 0.000014 + GB * 0.0000045) * 3600, stopped: 0, source: "https://e2b.dev/pricing" },
-  daytona: { hour: CPUS * 0.0504 + GB * 0.0162, stopped: 0.000108 * MONTH, source: "https://www.daytona.io/pricing" },
+  // Bills what is used, or the small size it guarantees if that is more.
+  daytona: { hour: 0, cpuHour: 0.0706, gbHour: 0.0113, stopped: 0.000108 * MONTH, source: "https://www.daytona.com/pricing" },
   // Bills the CPU and memory we request, or more if more is used. Each busy vCPU counts as a core.
   modal: { hour: 0, cpuHour: 0.00003942 * 3600, gbHour: 0.00000667 * 3600, stopped: "not listed", source: "https://modal.com/pricing" },
   vercel: { hour: GB * 0.0212, cpuHour: 0.128, monthly: 20, stopped: 0.08, source: "https://vercel.com/docs/sandbox/pricing" },
@@ -29,6 +30,7 @@ export const PRICES: Record<string, Price> = {
   instabox: { hour: CPUS * 0.004 + GB * 0.00225, monthly: 20, stopped: 0.08, source: "https://instabox.sh/docs/account/pricing" },
   luxor: { hour: (CPUS * 0.000014 + GB * 0.0000045) * 3600, stopped: 0.2, source: "https://luxor.ai/docs/pricing" },
   namespace: { hour: 0.004 * 60, minutes: true, stopped: "not listed", source: "https://namespace.so/pricing" },
+  beam: { hour: CPUS * 0.05 + GB * 0.01, monthly: 20, stopped: 0, source: "https://www.beam.cloud/pricing" },
 };
 
 /** What it bills for on average while it works. */
