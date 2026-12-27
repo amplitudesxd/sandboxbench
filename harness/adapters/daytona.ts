@@ -51,7 +51,8 @@ export const daytona: Adapter = {
       name: uniqueName(label),
       cores_max: 2,
       memory_max_mib: 8192,
-      persistent: true, // or it can't be paused
+      // Only these can be paused, but their disk is slower.
+      persistent: label === "resume" || label === "check",
       lifecycle_policy: { timeout_seconds: 80 * 60, on_timeout: "delete" },
       wait_seconds: 60,
       idempotency_key: randomUUID(),
