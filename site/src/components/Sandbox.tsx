@@ -42,6 +42,20 @@ function headline(plan: Plan, picks: string[], called: (id: string) => string): 
 }
 
 export default function Sandbox({ data }: { data: BoardData }) {
+  const invited = data.providers.filter((p) => p.invite);
+  const [shown, setShown] = useState(false);
+  const clicked = useRef(false);
+  useLayoutEffect(() => {
+    const q = new URL(location.href).searchParams;
+    const vs = (q.get("vs") ?? "").split(",");
+    if (invited.length && (q.has("invite") || invited.some((p) => vs.includes(p.id)))) setShown(true);
+  }, []);
+  const some = useMemo(() => (shown ? data : { ...data, providers: data.providers.filter((p) => !p.invite) }), [data, shown]);
+  // Starts over with the other boxes, and picks up where it was from the address.
+  return <Board key={String(shown)} data={some} invited={invited} shown={shown} still={clicked.current} flip={() => { clicked.current = true; setShown(!shown); }} />;
+}
+
+function Board({ data, invited, shown, still: moved, flip }: { data: BoardData; invited: BoardData["providers"]; shown: boolean; still: boolean; flip: () => void }) {
   const { providers, benches } = data;
   const [sel, setSel] = useState<Sel>({ bench: benches[0].id, steps: [] });
   const [picks, setPicks] = useState<string[]>([]);
@@ -63,7 +77,7 @@ export default function Sandbox({ data }: { data: BoardData }) {
   const quote = useRef<HTMLDialogElement>(null);
   const race = useRef<Race | null>(null);
   const now = useRef(plan);
-  const poured = useRef(-1);
+  const poured = useRef(moved ? 0 : -1);
   const fitted = useRef<() => void>(() => {});
   const byId = (id: string) => providers.find((p) => p.id === id)!;
   const called = (id: string) => byId(id).name;
@@ -195,6 +209,7 @@ export default function Sandbox({ data }: { data: BoardData }) {
     set("step", sel.by ?? sel.steps.join(","));
     set("vs", picks.join(","));
     set("view", view === "table" ? view : "");
+    set("invite", shown ? "1" : "");
     url.hash = "";
     return url.href.replaceAll("%2C", ",");
   };
@@ -243,6 +258,8 @@ export default function Sandbox({ data }: { data: BoardData }) {
     race.current!.wake();
   };
 
+  const names = list.format(invited.map((p) => p.name));
+  const without = !shown && invited.length > 0 && picks.length < 2 ? `, not counting ${names} (invite-only)` : "";
   const m = plan.measure;
   const best = plan.lanes.find((l) => l.id === plan.best[0])?.value ?? 0;
   const pair = picks.length <= 2 ? picks : [];
@@ -329,7 +346,7 @@ export default function Sandbox({ data }: { data: BoardData }) {
 
       <div class="head">
         <h2 ref={head} aria-live="polite"><span>{title}</span></h2>
-        <p class="what">{!sel.by && bench.what?.replace(/(\d) (?=GB|vCPU)/g, "$1\u00a0")} {m.better === "high" ? "Higher" : "Lower"} is better.</p>
+        <p class="what">{!sel.by && bench.what?.replace(/(\d) (?=GB|vCPU)/g, "$1\u00a0")} {m.better === "high" ? "Higher" : "Lower"} is better.{invited.length > 0 && <> {names} {invited.length > 1 ? "are" : "is"} invite-only. <button type="button" onClick={flip}>{shown ? "Hide" : "Show"} {invited.length > 1 ? "them" : "it"}</button></>}</p>
         {view === "sand" && (
           <div class="chips" role="group" aria-label="What to measure">
             {bench.steps?.map((s, i) => (
@@ -411,12 +428,12 @@ export default function Sandbox({ data }: { data: BoardData }) {
           {bench.note && <p>{bench.note}</p>}
           {bench.runs && <pre tabIndex={0}>{bench.runs.join("\n")}</pre>}
           <h3>Setup</h3>
-          <p>Every provider gets 4 vCPU and 8 GB (16 GB on Promigence, its smallest size with 4 vCPU) and runs the same versions of everything. Results are the median of all runs.</p>
+          <p>Every provider gets 4 vCPU and 8 GB {shown && "(16 GB on Promigence, its smallest size with 4 vCPU) "}and runs the same versions of everything. Results are the median of all runs.</p>
         </div>
       </dialog>
       <Quote
         box={quote} data={data} bench={bench.id} setBench={go} picks={picks} setPicks={setPicks} link={address("https://sandboxben.ch/")}
-        text={`${tested}: ${headline(plan, picks, called)}. SandboxBench${data.updated ? `, ${day.format(new Date(data.updated))}` : ""}`}
+        text={`${tested}: ${headline(plan, picks, called)}${without}. SandboxBench${data.updated ? `, ${day.format(new Date(data.updated))}` : ""}`}
       />
     </main>
   );

@@ -230,7 +230,7 @@ const BENCHES: Bench[] = [
     main: total("job", "SandboxBench", overall),
     parts: OVERALL,
     what: "Time to start a sandbox and run four workloads on 4 vCPU and 8 GB.",
-    note: "The total adds up the median time of each part, with no weighting. Docker is left out because some providers don't support it. Promigence has 16 GB, its smallest size with 4 vCPU.",
+    note: "The total adds up the median time of each part, with no weighting. Docker is left out because some providers don't support it.",
   },
   {
     id: "price",

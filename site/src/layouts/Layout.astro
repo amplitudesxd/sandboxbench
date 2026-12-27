@@ -6,7 +6,7 @@ import { synthetic, updated } from "../lib/data.ts";
 const { providers, benches } = Astro.props as BoardData;
 const title = "AI sandbox benchmarks: E2B, Daytona, Modal, Vercel Sandbox";
 const shared = "sandboxben.ch: AI sandbox benchmarks";
-const names = new Intl.ListFormat("en").format(providers.map((p) => p.name));
+const names = new Intl.ListFormat("en").format(providers.filter((p) => !p.invite).map((p) => p.name));
 const description = `Startup time, real builds, CPU, disk, network and price${names && ` for ${names}`}.`;
 // Every ?bench= and ?vs= link is this same page.
 const url = new URL("/", Astro.site).href;
