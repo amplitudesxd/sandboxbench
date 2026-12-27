@@ -42,6 +42,7 @@ jobs:
           SUITES: ${{ inputs.suites }}
           RUNS: ${{ inputs.runs }}
           RESULTS_DIR: new
+          BEAM_TOKEN: ${{ secrets.BEAM_TOKEN }}
           BL_API_KEY: ${{ secrets.BL_API_KEY }}
           BL_WORKSPACE: ${{ secrets.BL_WORKSPACE }}
           BOAT_API_KEY: ${{ secrets.BOAT_API_KEY }}
