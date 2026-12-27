@@ -299,12 +299,12 @@ const BENCHES: Bench[] = [
     main: measure("core", "Work on one core", "ms", 0, (p) => median([...results(p, "hardware"), ...results(p, "core")].map((r) => r.one_core?.round_ms))),
     more: [
       measure("lost", "Lost CPU time", "%", 2, hardware((r) => r.cpu.lost_pct)),
-      measure("lost_to_host", "Lost to other tenants", "%", 2, hardware((r) => r.cpu.lost_to_host_pct)),
+      measure("lost_to_host", "Lost to host", "%", 2, hardware((r) => r.cpu.lost_to_host_pct)),
       measure("stall", "Worst stall", "ms", 1, hardware((r) => r.cpu.stalls.worst_ms), { verb: "less" }),
       measure("steadiness", "Steadiness", "p5 ÷ p50", 3, hardware((r) => r.cpu.steadiness), high),
     ],
     what: "JSON parsing, compression, sorting and text search on one core.",
-    note: "Lost CPU time is how much of the time a process was ready to run but didn't get the CPU. It's measured separately, with every core busy for 2 minutes.",
+    note: "Lost CPU time is how much of the time a process was ready to run but didn't get the CPU. Lost to host is the part that happened outside the sandbox, because the machine was busy or the provider limits the CPU. It's measured separately, with every core busy for 2 minutes.",
   },
   {
     id: "startup",
