@@ -69,12 +69,13 @@ func memfillMain(args []string) {
 	os.WriteFile("/proc/self/oom_score_adj", []byte("1000"), 0)
 	pct, _ := strconv.ParseInt(args[0], 10, 64)
 	cgroup, _ := strconv.ParseInt(args[1], 10, 64)
+	limit, _ := strconv.ParseInt(args[2], 10, 64)
 	const chunk = 256 << 20
-	var done, limit int64
+	var done int64
 	var keep [][]byte
 	for {
-		// Read again each time: some VMs add RAM as it fills.
-		limit = usableRAM(meminfo()["MemTotal"], cgroup)
+		// Read again each time: some VMs add RAM as it fills, and take it away when it's free.
+		limit = max(limit, usableRAM(meminfo()["MemTotal"], cgroup))
 		target := limit * pct / 100
 		if done >= target {
 			break
@@ -127,7 +128,7 @@ func runMem(m Machine, threads int, fillPct int, log func(string, ...any)) MemRe
 	self, _ := os.Executable()
 	ctx, cancel := context.WithTimeout(context.Background(), 180*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, self, "memfill", strconv.Itoa(fillPct), strconv.FormatInt(m.MemoryLimitBytes, 10))
+	cmd := exec.CommandContext(ctx, self, "memfill", strconv.Itoa(fillPct), strconv.FormatInt(m.MemoryLimitBytes, 10), strconv.FormatInt(limit, 10))
 	out, _ := cmd.StdoutPipe()
 	start := time.Now()
 	if err := cmd.Start(); err != nil {
