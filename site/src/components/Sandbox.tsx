@@ -258,7 +258,6 @@ function Board({ data, invited, shown, still: moved, flip }: { data: BoardData; 
     race.current!.wake();
   };
 
-  const without = !shown && invited && picks.length < 2 ? ", not counting invite-only providers" : "";
   const m = plan.measure;
   const best = plan.lanes.find((l) => l.id === plan.best[0])?.value ?? 0;
   const pair = picks.length <= 2 ? picks : [];
@@ -433,7 +432,7 @@ function Board({ data, invited, shown, still: moved, flip }: { data: BoardData; 
       </dialog>
       <Quote
         box={quote} data={data} bench={bench.id} setBench={go} picks={picks} setPicks={setPicks} link={address("https://sandboxben.ch/")}
-        text={`${tested}: ${headline(plan, picks, called)}${without}. SandboxBench${data.updated ? `, ${day.format(new Date(data.updated))}` : ""}`}
+        text={`${tested}: ${headline(plan, picks, called)}. SandboxBench${data.updated ? `, ${day.format(new Date(data.updated))}` : ""}`}
       />
     </main>
   );
