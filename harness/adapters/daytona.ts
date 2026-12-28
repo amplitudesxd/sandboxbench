@@ -43,12 +43,14 @@ async function until(h: Handle, status: string) {
 
 export const daytona: Adapter = {
   name: "daytona",
-  size: "v2 VM, up to 4 vCPU / 8 GiB (guarantees 0.5 cores / 1 GiB)",
+  size: "v2 VM, zen3, up to 4 vCPU / 8 GiB (guarantees 0.125 cores / 1 GiB)",
 
   async create(label) {
-    // The default guarantees, so it bills what is used, with the same limits as everyone else. A core is 2 vCPUs.
+    // Zen 3 for consistent hardware; CPU request matches Modal. Memory keeps the default guarantee. A core is 2 vCPUs.
     const json = {
       name: uniqueName(label),
+      cpu_type: "zen3",
+      cpu: 0.125,
       cores_max: 2,
       memory_max_mib: 8192,
       // Only these can be paused, but their disk is slower.
