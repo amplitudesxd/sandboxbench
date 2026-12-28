@@ -58,6 +58,7 @@ jobs:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           NAMESPACE_TOKEN: ${{ secrets.NAMESPACE_TOKEN }}
+          PHRON_API_KEY: ${{ secrets.PHRON_API_KEY }}
           PROMIGENCE_API_KEY: ${{ secrets.PROMIGENCE_API_KEY }}
           RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_API_TOKEN }}
           RAILWAY_ENVIRONMENT_ID: ${{ secrets.RAILWAY_ENVIRONMENT_ID }}

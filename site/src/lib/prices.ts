@@ -32,6 +32,8 @@ export const PRICES: Record<string, Price> = {
   instabox: { hour: CPUS * 0.004 + GB * 0.00225, monthly: 20, stopped: 0.08, source: "https://instabox.sh/docs/account/pricing" },
   luxor: { hour: (CPUS * 0.000014 + GB * 0.0000045) * 3600, stopped: 0.2, source: "https://luxor.ai/docs/pricing" },
   namespace: { hour: 0.004 * 60, minutes: { free: 15 }, stopped: "not listed", source: "https://namespace.so/pricing" },
+  // The Performance Devbox with its 40 GiB disk. Paused: per GiB of state kept. Germany only.
+  phron_performance: { hour: 0.03044, stopped: 0.000096 * MONTH, source: "https://phron.net/pricing/devbox/" },
   // Its smallest size with 4 vCPU has 16 GiB.
   promigence: { hour: CPUS * 0.0504 + 16 * 0.0162, stopped: 0, source: "https://www.promigence.ai/pricing.md" },
   railway: { hour: 0, cpuHour: 0.000926 * 60, gbHour: 0.000463 * 60, monthly: 5, stopped: 0, source: "https://docs.railway.com/sandboxes#pricing" },
