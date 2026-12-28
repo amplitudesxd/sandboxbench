@@ -1,13 +1,13 @@
 {
   "provider": "daytona",
   "suite": "core",
-  "started_at": "2026-12-27T19:55:30Z",
-  "size": "v2 VM, up to 4 vCPU / 8 GiB (guarantees 0.5 cores / 1 GiB)",
-  "region": "us-east-ash-1",
-  "api": { "create_ms": 363.8, "ready_ms": 437.2, "delete_ms": 156.5 },
+  "started_at": "2026-12-28T22:50:48Z",
+  "size": "v2 VM, zen3, up to 4 vCPU / 8 GiB (guarantees 0.125 cores / 1 GiB)",
+  "region": "us-east-ric-1",
+  "api": { "create_ms": 808.4, "ready_ms": 867.3, "delete_ms": 202.1 },
   "result": {
     "probe_version": "1.0.0",
-    "seconds": 7.8,
+    "seconds": 7.9,
     "machine": {
       "os": "Debian GNU/Linux 13 (trixie)",
       "kernel": "6.18.57",
@@ -29,8 +29,8 @@
         "l2_kb": 1024,
         "l3_kb": 32768,
         "features": ["avx2", "sha_ni", "vaes", "vpclmulqdq"],
-        "measured_ghz": 4.51,
-        "reported_mhz": 2596.1
+        "measured_ghz": 4.4,
+        "reported_mhz": 3195.198
       },
       "cpus_visible": 4,
       "cpus_usable": 4,
@@ -43,7 +43,7 @@
       "disk_free_gb": 255.66,
       "cgroup_version": 2,
       "clocksource": "kvm-clock",
-      "uptime_s": 0.69,
+      "uptime_s": 1.02,
       "root": true,
       "sudo": true,
       "docker": false,
@@ -52,10 +52,10 @@
     },
     "one_core": {
       "rounds": 80,
-      "round_ms": 90.72,
-      "round_ms_min": 84.73,
-      "round_ms_max": 100.94,
-      "parts_ms": { "compress": 37.08, "parse": 14.26, "search": 24.79, "sort": 14.1 },
+      "round_ms": 90.51,
+      "round_ms_min": 85.71,
+      "round_ms_max": 102.32,
+      "parts_ms": { "compress": 37.36, "parse": 15.44, "search": 23.24, "sort": 14.24 },
       "checksum": 2597509
     }
   }
