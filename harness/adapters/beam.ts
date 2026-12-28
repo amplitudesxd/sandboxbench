@@ -57,6 +57,7 @@ async function prepare() {
     [30, "-f"],
     [30, "/dev/null"],
     [33, "sbx-bench"],
+    [50, true], // use_vm: a microVM instead of gVisor
   ));
   if (!stub.num(1)) throw new Error(`beam stub: ${stub.str(3)}`);
   return stub.str(2);
