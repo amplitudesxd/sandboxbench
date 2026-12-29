@@ -12,6 +12,9 @@ on:
       runs:
         description: Runs of each suite
         default: "3"
+  schedule:
+    # One full run at peak time, 29 December 2026. Cron has no year: remove it afterwards.
+    - cron: "17 18 29 12 *"
 
 permissions:
   contents: write
@@ -38,9 +41,9 @@ jobs:
         # exec, so cancelling reaches the harness and it deletes its sandboxes.
         run: exec node harness/bench.ts $PROVIDERS --suites "$SUITES" --runs "$RUNS"
         env:
-          PROVIDERS: ${{ inputs.providers }}
-          SUITES: ${{ inputs.suites }}
-          RUNS: ${{ inputs.runs }}
+          PROVIDERS: ${{ inputs.providers || 'all' }}
+          SUITES: ${{ inputs.suites || 'hardware,core,tasks,resume' }}
+          RUNS: ${{ inputs.runs || '3' }}
           RESULTS_DIR: new
           BEAM_TOKEN: ${{ secrets.BEAM_TOKEN }}
           BL_API_KEY: ${{ secrets.BL_API_KEY }}
