@@ -193,7 +193,7 @@ const runCost: Get = (p) => {
   const used = load(p);
   if (!used) return null;
   // Billing by the minute rounds every run up on its own, so price them one by one.
-  const totals = PRICES[p].minutes ? eachRun(p) : [];
+  const totals = PRICES[p].minutes === undefined ? [] : eachRun(p);
   const costs = (totals.length ? totals : [time]).map((t) => cost(PRICES[p], t, used));
   return (costs.reduce((a, c) => a + c, 0) / costs.length) * RUNS;
 };
@@ -238,7 +238,7 @@ const BENCHES: Bench[] = [
     main: measure("cost", "1,000 runs", "$", 2, runCost),
     more: [measure("hour", "Price per hour", "$", 3, hourPrice)],
     what: `Cost of running the whole benchmark 1,000 times with 4 vCPU and 8 GB. Prices are from ${checked}.`,
-    note: "Cost is the price per hour multiplied by the SandboxBench time. Daytona, Modal, Railway, Sprites and Vercel Sandbox charge for what you use, so their price per hour is the average while the benchmark ran. It's based on the usage Daytona, Modal and Sprites billed us for, on the CPU time we measured on Vercel Sandbox, and on the CPU time and memory we measured on Railway. Namespace bills by the minute, so its cost is the average of its runs. Free credits, discounts and storage while running aren't included. Anything you use counts towards the monthly minimum.",
+    note: "Cost is the price per hour multiplied by the SandboxBench time. Daytona, Modal, Railway, Sprites and Vercel Sandbox charge for what you use, so their price per hour is the average while the benchmark ran. It's based on the usage Daytona, Modal and Sprites billed us for, on the CPU time we measured on Vercel Sandbox, and on the CPU time and memory we measured on Railway. Agent37 and Namespace bill by the minute, so their cost is the average of their runs. Free credits, discounts and storage while running aren't included. Anything you use counts towards the monthly minimum.",
   },
   {
     id: "shell",

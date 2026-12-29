@@ -2,6 +2,7 @@ import { loadEnv } from "../lib.ts";
 import type { Adapter } from "./types.ts";
 
 const KEYS: Record<string, string[]> = {
+  agent37: ["AGENT37_API_KEY"],
   beam: ["BEAM_TOKEN"],
   blaxel: ["BL_API_KEY", "BL_WORKSPACE"],
   boat: ["BOAT_API_KEY"],
