@@ -13,8 +13,7 @@ on:
         description: Runs of each suite
         default: "3"
   schedule:
-    # One full run at peak time, 29 December 2026. Cron has no year: remove it afterwards.
-    - cron: "17 18 29 12 *"
+    - cron: "17 18 * * *"
 
 permissions:
   contents: write
