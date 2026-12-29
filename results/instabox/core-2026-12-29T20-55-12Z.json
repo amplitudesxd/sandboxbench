@@ -1,0 +1,63 @@
+{
+  "provider": "instabox",
+  "suite": "core",
+  "started_at": "2026-12-29T20:55:12Z",
+  "size": "agent-browser (4 vCPU / 8 GiB, 20 GiB disk)",
+  "region": null,
+  "api": { "create_ms": 4343.3, "ready_ms": 5910.9, "delete_ms": 5370.5 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 8.5,
+    "machine": {
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "6.18.60-instabox",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "AMD EPYC 9004 (Genoa, Zen 4)",
+        "brand": "AMD EPYC",
+        "brand_generic": true,
+        "vendor": "AuthenticAMD",
+        "family": 25,
+        "model": 17,
+        "stepping": 1,
+        "microcode": "0x1000065",
+        "uarch": "Zen 4",
+        "codename": "Genoa",
+        "line": "AMD EPYC 9004",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 1024,
+        "l3_kb": 32768,
+        "features": ["avx2", "avx512f", "avx512_bf16", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 4.39,
+        "reported_mhz": 3195.2
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 8422617088,
+      "memory_limit_bytes": 0,
+      "swap_bytes": 4294963200,
+      "disk_type": "ext4",
+      "disk_gb": 16.73,
+      "disk_free_gb": 9.12,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 16.41,
+      "root": false,
+      "sudo": true,
+      "docker": true,
+      "docker_version": "29.8.2",
+      "kvm": false,
+      "systemd": true
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 95.77,
+      "round_ms_min": 87.93,
+      "round_ms_max": 110.67,
+      "parts_ms": { "compress": 37.7, "parse": 15.74, "search": 24.45, "sort": 15.68 },
+      "checksum": 2597509
+    }
+  }
+}

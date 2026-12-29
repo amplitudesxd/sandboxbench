@@ -1,0 +1,68 @@
+{
+  "provider": "beam",
+  "suite": "resume",
+  "started_at": "2026-12-29T21:01:16Z",
+  "size": "4 vCPU / 8 GiB",
+  "region": null,
+  "api": { "create_ms": 61.8, "ready_ms": 548.8, "delete_ms": 68.4 },
+  "result": {
+    "how": "stop",
+    "away_minutes": 2,
+    "setup": [
+      {
+        "name": "setup_base",
+        "status": "ok",
+        "started_at": "2026-12-29T21:01:30.606Z",
+        "seconds": 0.01,
+        "cpu_pct": { "user": 0, "system": 0, "iowait": 20, "steal": 0, "idle": 80 }
+      },
+      {
+        "name": "setup_node",
+        "status": "ok",
+        "started_at": "2026-12-29T21:01:30.630Z",
+        "seconds": 4.19,
+        "cpu_pct": { "user": 8.3, "system": 2.5, "iowait": 0.5, "steal": 0, "idle": 88.7 }
+      },
+      {
+        "name": "web_install",
+        "status": "ok",
+        "started_at": "2026-12-29T21:01:34.829Z",
+        "seconds": 2.8,
+        "cpu_pct": { "user": 19.5, "system": 6.1, "iowait": 0.4, "steal": 0.2, "idle": 73.7 }
+      },
+      {
+        "name": "setup_postgres",
+        "status": "ok",
+        "started_at": "2026-12-29T21:01:37.646Z",
+        "seconds": 1.95,
+        "cpu_pct": { "user": 5.5, "system": 2.6, "iowait": 0.9, "steal": 0.1, "idle": 90.9 }
+      },
+      {
+        "name": "postgres_start",
+        "status": "ok",
+        "started_at": "2026-12-29T21:01:39.606Z",
+        "seconds": 0.45,
+        "cpu_pct": { "user": 8.1, "system": 8.1, "iowait": 3.8, "steal": 0, "idle": 80 }
+      },
+      {
+        "name": "postgres_load",
+        "status": "ok",
+        "started_at": "2026-12-29T21:01:40.070Z",
+        "seconds": 2.29,
+        "cpu_pct": { "user": 24.7, "system": 5.4, "iowait": 3.8, "steal": 0.6, "idle": 65.5 }
+      },
+      {
+        "name": "app_start",
+        "status": "ok",
+        "started_at": "2026-12-29T21:01:42.376Z",
+        "seconds": 1.65,
+        "cpu_pct": { "user": 54.4, "system": 6.3, "iowait": 0.6, "steal": 0, "idle": 38.7 }
+      }
+    ],
+    "cycles": [
+      { "away_ms": 10173.5, "sandbox_ms": 11683, "back_ms": 12349.6, "restarted": [] },
+      { "away_ms": 20906.6, "sandbox_ms": 50375.5, "back_ms": 51638.7, "restarted": ["app"] },
+      { "away_ms": 16397.1, "sandbox_ms": 6346.4, "back_ms": 6988.8, "restarted": [] }
+    ]
+  }
+}

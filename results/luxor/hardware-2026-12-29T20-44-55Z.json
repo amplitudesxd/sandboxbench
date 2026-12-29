@@ -1,0 +1,163 @@
+{
+  "provider": "luxor",
+  "suite": "hardware",
+  "started_at": "2026-12-29T20:44:55Z",
+  "size": "4 vCPU / 8 GiB, 20 GiB disk",
+  "region": null,
+  "api": { "create_ms": 1759.9, "ready_ms": 1803.8, "delete_ms": 75.4, "round_trip_ms": { "n": 10, "min": 40.5, "p50": 41.2, "p95": 42, "max": 42.5 } },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 171.8,
+    "machine": {
+      "os": "Ubuntu 24.04.5 LTS",
+      "kernel": "6.18.67",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "AMD EPYC 9575F 64-Core Processor (Turin, Zen 5)",
+        "brand": "AMD EPYC 9575F 64-Core Processor",
+        "brand_generic": false,
+        "vendor": "AuthenticAMD",
+        "family": 26,
+        "model": 2,
+        "stepping": 1,
+        "microcode": "0x1000065",
+        "uarch": "Zen 5",
+        "codename": "Turin",
+        "line": "AMD EPYC 9005",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 1024,
+        "l3_kb": 32768,
+        "features": ["avx2", "sha_ni"],
+        "measured_ghz": 5,
+        "reported_mhz": 3299.996
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 8386134016,
+      "memory_limit_bytes": 0,
+      "swap_bytes": 8589930496,
+      "disk_type": "ext4",
+      "disk_gb": 21.04,
+      "disk_free_gb": 17.37,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 3.01,
+      "root": false,
+      "sudo": true,
+      "docker": false,
+      "kvm": false,
+      "systemd": true
+    },
+    "one_core": {
+      "rounds": 40,
+      "round_ms": 81.84,
+      "round_ms_min": 77.12,
+      "round_ms_max": 98.63,
+      "parts_ms": { "compress": 33.37, "parse": 13.7, "search": 21.86, "sort": 13.53 },
+      "checksum": 2597509
+    },
+    "cpu": {
+      "threads": 4,
+      "seconds": 120,
+      "units_per_s_one_thread": 148000,
+      "units_per_s_all_threads": 584040,
+      "scaling": 0.987,
+      "steadiness": 0.964,
+      "trend": 0.986,
+      "lost_pct": 1.118,
+      "lost_in_sandbox_pct": 0.191,
+      "lost_to_host_pct": 0.927,
+      "stalls": {
+        "lost_pct": 0.695,
+        "worst_ms": 45.06,
+        "count": { "0.2-1ms": 1641, "1-5ms": 1186, "100ms+": 0, "20-100ms": 2, "5-20ms": 24 },
+        "per_second_pct": [1.79, 0.54, 0.13, 0.33, 0.5, 0.25, 0.89, 0.21, 0.15, 0.29, 0.41, 1.56, 1.46, 0.14, 0.1, 0.04, 0.72, 0.76, 0.04, 0.23, 0.11, 0.6, 0.42, 0, 0, 0.02, 1.49, 1.68, 0.77, 0.09, 0.83, 1.12, 0.08, 0.38, 1.8, 0.83, 0.55, 1.57, 1.51, 2.74, 2.24, 1.19, 1.2, 0.01, 0.18, 1.06, 1.48, 0.27, 0, 0.11, 0.02, 0.23, 0.64, 0.38, 0.51, 0.15, 0.52, 0.24, 0.46, 0.21, 0.2, 0.4, 0.22, 0, 1.34, 0.01, 0.29, 0.42, 0.05, 0.05, 0.53, 1.74, 0.83, 0.57, 0.07, 0.09, 0.71, 2.29, 1.53, 0.79, 1.28, 0.12, 0.59, 0.08, 0.73, 0.02, 1.07, 0.72, 0.71, 0.57, 0.53, 2.49, 0.49, 0.87, 0.67, 0.24, 1.64, 1.16, 2.32, 0.4, 0.69, 2.36, 1.59, 0.29, 0.84, 0.03, 2.52, 1.81, 0.2, 0.91, 0.06, 0.06, 1.43, 1.25, 0.33, 0.13, 1.25, 0.39, 0.15, 0.09]
+      },
+      "steal_pct": 0,
+      "throttled_pct": null
+    },
+    "spawn_ms": { "n": 200, "min": 0.373, "p50": 0.447, "p95": 1.253, "p99": 2.141, "max": 6.233, "mean": 0.575 },
+    "memory": {
+      "copy_gb_s_one_thread": 64.96,
+      "copy_gb_s_all_threads": 186.83,
+      "fill": { "limit_bytes": 8386134016, "target_pct": 85, "reached_bytes": 7128213913, "outcome": "ok", "seconds": 4.62, "first_gb_s": 4.25, "slowest_gb_s": 0.54 }
+    },
+    "disk": {
+      "type": "ext4",
+      "direct": true,
+      "file_mb": 1024,
+      "write_mb_s": 6669.9,
+      "read_mb_s": 9148.9,
+      "random_read": { "iops": 46848, "us": { "n": 65536, "min": 10.01, "p50": 17.64, "p95": 26.543, "p99": 40.666, "max": 2760.933, "mean": 18.941 } },
+      "random_write": { "iops": 55596, "us": { "n": 65536, "min": 10.62, "p50": 18.321, "p95": 27.203, "p99": 42.457, "max": 8080.55, "mean": 21.619 } },
+      "random_read_qd16_iops": 132401,
+      "random_write_qd16_iops": 140230,
+      "fsync_us": { "n": 20000, "min": 66.68, "p50": 118.221, "p95": 150.671, "p99": 193.94, "max": 3816.395, "mean": 121.572 },
+      "small_files": { "files": 20000, "create_ms": 414.2, "sync_ms": 166.8, "stat_ms": 47.7, "delete_ms": 329.1 }
+    },
+    "network": {
+      "location": "SEA",
+      "country": "US",
+      "ipv6": false,
+      "resolver": "127.0.0.53",
+      "dns_ms": {
+        "github.com": { "n": 5, "min": 0.165, "p50": 0.189, "p95": 0.285, "p99": 0.303, "max": 0.308, "mean": 0.206 },
+        "pypi.org": { "n": 5, "min": 0.226, "p50": 0.275, "p95": 0.395, "p99": 0.403, "max": 0.405, "mean": 0.301 },
+        "registry-1.docker.io": { "n": 5, "min": 0.355, "p50": 0.408, "p95": 2.496, "p99": 2.909, "max": 3.012, "mean": 0.914 },
+        "registry.npmjs.org": { "n": 5, "min": 0.444, "p50": 0.591, "p95": 1.197, "p99": 1.313, "max": 1.342, "mean": 0.696 }
+      },
+      "registries": [
+        {
+          "name": "npm",
+          "url": "https://registry.npmjs.org/react/latest",
+          "dns_ms": { "n": 5, "min": 0.562, "p50": 0.626, "p95": 0.774, "p99": 0.785, "max": 0.788, "mean": 0.663 },
+          "connect_ms": { "n": 5, "min": 1.148, "p50": 1.236, "p95": 1.383, "p99": 1.384, "max": 1.384, "mean": 1.265 },
+          "tls_ms": { "n": 5, "min": 3.539, "p50": 4.081, "p95": 4.973, "p99": 5.053, "max": 5.073, "mean": 4.264 },
+          "first_byte_ms": { "n": 5, "min": 17.238, "p50": 17.449, "p95": 18.914, "p99": 18.948, "max": 18.957, "mean": 17.96 },
+          "errors": 0
+        },
+        {
+          "name": "pypi",
+          "url": "https://pypi.org/simple/requests/",
+          "dns_ms": { "n": 5, "min": 0.37, "p50": 0.42, "p95": 0.539, "p99": 0.545, "max": 0.546, "mean": 0.443 },
+          "connect_ms": { "n": 5, "min": 1.083, "p50": 1.281, "p95": 1.477, "p99": 1.5, "max": 1.506, "mean": 1.27 },
+          "tls_ms": { "n": 5, "min": 3.303, "p50": 4.141, "p95": 61.536, "p99": 70.619, "max": 72.89, "mean": 20.01 },
+          "first_byte_ms": { "n": 5, "min": 7.002, "p50": 8.077, "p95": 76.887, "p99": 88.173, "max": 90.995, "mean": 26.777 },
+          "errors": 0
+        },
+        {
+          "name": "github",
+          "url": "https://github.com/robots.txt",
+          "dns_ms": { "n": 5, "min": 0.446, "p50": 0.71, "p95": 0.876, "p99": 0.906, "max": 0.913, "mean": 0.676 },
+          "connect_ms": { "n": 5, "min": 5.02, "p50": 5.769, "p95": 6.204, "p99": 6.281, "max": 6.3, "mean": 5.682 },
+          "tls_ms": { "n": 5, "min": 7.188, "p50": 7.475, "p95": 8.769, "p99": 9.02, "max": 9.083, "mean": 7.7 },
+          "first_byte_ms": { "n": 5, "min": 19.96, "p50": 21.364, "p95": 22.484, "p99": 22.686, "max": 22.736, "mean": 21.333 },
+          "errors": 0
+        },
+        {
+          "name": "dockerhub",
+          "url": "https://registry-1.docker.io/v2/",
+          "dns_ms": { "n": 5, "min": 0.479, "p50": 0.684, "p95": 0.888, "p99": 0.904, "max": 0.908, "mean": 0.694 },
+          "connect_ms": { "n": 5, "min": 65.651, "p50": 66.041, "p95": 67.485, "p99": 67.537, "max": 67.55, "mean": 66.474 },
+          "tls_ms": { "n": 5, "min": 64.621, "p50": 67.044, "p95": 68.611, "p99": 68.657, "max": 68.669, "mean": 67.109 },
+          "first_byte_ms": { "n": 5, "min": 197.166, "p50": 203.77, "p95": 209.307, "p99": 209.662, "max": 209.751, "mean": 204.026 },
+          "errors": 0
+        }
+      ],
+      "download": [
+        { "name": "cloudflare", "url": "https://speed.cloudflare.com/__down?bytes=75000000", "bytes": 75000000, "seconds": 0.23, "mbps": 2582.1 },
+        {
+          "name": "github-release",
+          "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep-14.1.1-x86_64-unknown-linux-musl.tar.gz",
+          "bytes": 2566310,
+          "seconds": 0.01,
+          "mbps": 2436.8
+        },
+        { "name": "go-toolchain", "url": "https://dl.google.com/go/go1.24.5.linux-amd64.tar.gz", "bytes": 78563580, "seconds": 0.38, "mbps": 1646.5 }
+      ],
+      "upload": [{ "name": "cloudflare", "url": "https://speed.cloudflare.com/__up", "bytes": 26214400, "seconds": 0.54, "mbps": 390 }]
+    }
+  }
+}
