@@ -10,6 +10,7 @@ const KEYS: Record<string, string[]> = {
   e2b: ["E2B_API_KEY"],
   freestyle: ["FREESTYLE_API_KEY"],
   heaven: ["HEAVEN_API_KEY"],
+  homemade: ["HOMEMADE_API_KEY"],
   instabox: ["INSTABOX_API_KEY"],
   luxor: ["LUXOR_API_KEY"],
   modal: ["MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET"],

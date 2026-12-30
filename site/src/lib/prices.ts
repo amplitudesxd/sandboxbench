@@ -29,6 +29,8 @@ export const PRICES: Record<string, Price> = {
   blaxel: { hour: GB * 0.0000115 * 3600, stopped: 0.2, source: "https://blaxel.ai/pricing" },
   freestyle: { hour: CPUS * 0.04032 + GB * 0.0129, monthly: 50, stopped: 0.000086 * MONTH, source: "https://www.freestyle.sh/docs/vms/pricing-and-limits" },
   heaven: { hour: 0.0324, stopped: 0, source: "https://heaven.dev/docs/spending" },
+  // Size small needs the Pro plan; its $20 a month is also usage credit. A paused sandbox is not billed.
+  homemade: { hour: 0.0324, monthly: 20, stopped: 0, source: "https://www.homemade.dev/pricing" },
   instabox: { hour: CPUS * 0.004 + GB * 0.00225, monthly: 20, stopped: 0.08, source: "https://instabox.sh/docs/account/pricing" },
   luxor: { hour: (CPUS * 0.000014 + GB * 0.0000045) * 3600, stopped: 0.2, source: "https://luxor.ai/docs/pricing" },
   namespace: { hour: 0.004 * 60, minutes: { free: 15 }, stopped: "not listed", source: "https://namespace.so/pricing" },
