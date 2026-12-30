@@ -1,0 +1,62 @@
+{
+  "provider": "daytona",
+  "suite": "core",
+  "started_at": "2026-12-30T00:00:33Z",
+  "size": "v2 VM, zen3, up to 4 vCPU / 8 GiB (guarantees 0.125 cores / 1 GiB)",
+  "region": "us-east-ric-1",
+  "api": { "create_ms": 786.7, "ready_ms": 811.2, "delete_ms": 53.6 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 8.1,
+    "machine": {
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "6.18.57",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "AMD EPYC 7003 (Milan, Zen 3)",
+        "brand": "AMD EPYC",
+        "brand_generic": true,
+        "vendor": "AuthenticAMD",
+        "family": 25,
+        "model": 1,
+        "stepping": 1,
+        "microcode": "0x1000065",
+        "uarch": "Zen 3",
+        "codename": "Milan",
+        "line": "AMD EPYC 7003",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 1024,
+        "l3_kb": 32768,
+        "features": ["avx2", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 4.41,
+        "reported_mhz": 3195.196
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 2099675136,
+      "memory_limit_bytes": 0,
+      "swap_bytes": 0,
+      "disk_type": "overlay",
+      "disk_gb": 269.43,
+      "disk_free_gb": 255.66,
+      "cgroup_version": 2,
+      "clocksource": "kvm-clock",
+      "uptime_s": 0.68,
+      "root": true,
+      "sudo": true,
+      "docker": false,
+      "kvm": false,
+      "systemd": false
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 91.87,
+      "round_ms_min": 85.22,
+      "round_ms_max": 135.13,
+      "parts_ms": { "compress": 37.8, "parse": 15.2, "search": 24.82, "sort": 14.22 },
+      "checksum": 2597509
+    }
+  }
+}

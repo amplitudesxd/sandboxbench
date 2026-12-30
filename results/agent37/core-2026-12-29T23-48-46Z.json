@@ -1,0 +1,63 @@
+{
+  "provider": "agent37",
+  "suite": "core",
+  "started_at": "2026-12-29T23:48:46Z",
+  "size": "VM, agent37-ubuntu (4 vCPU / 8 GB, 20 GB disk)",
+  "region": "us-west",
+  "api": { "create_ms": 1243.6, "ready_ms": 2065.1, "delete_ms": 244.1 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 14,
+    "machine": {
+      "os": "Ubuntu 26.04.1 LTS",
+      "kernel": "7.0.0-38-generic",
+      "arch": "amd64",
+      "virtualization": "container",
+      "cpu": {
+        "name": "AMD Ryzen 7 3800X 8-Core Processor (Matisse, Zen 2)",
+        "brand": "AMD Ryzen 7 3800X 8-Core Processor",
+        "brand_generic": false,
+        "vendor": "AuthenticAMD",
+        "family": 23,
+        "model": 113,
+        "stepping": 0,
+        "microcode": "0x8701035",
+        "uarch": "Zen 2",
+        "codename": "Matisse",
+        "line": "AMD Ryzen 3000",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 512,
+        "l3_kb": 16384,
+        "features": ["avx2", "sha_ni"],
+        "measured_ghz": 4.01,
+        "reported_mhz": 3900
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 8321662976,
+      "memory_limit_bytes": 0,
+      "swap_bytes": 0,
+      "disk_type": "overlay",
+      "disk_gb": 10.46,
+      "disk_free_gb": 10.44,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 5.15,
+      "root": true,
+      "sudo": true,
+      "docker": true,
+      "docker_version": "29.1.3",
+      "kvm": true,
+      "systemd": false
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 161.67,
+      "round_ms_min": 133.39,
+      "round_ms_max": 205.94,
+      "parts_ms": { "compress": 54.76, "parse": 33.65, "search": 45.44, "sort": 28.13 },
+      "checksum": 2597509
+    }
+  }
+}
