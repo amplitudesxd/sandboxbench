@@ -1,0 +1,63 @@
+{
+  "provider": "boat",
+  "suite": "core",
+  "started_at": "2026-12-30T23:54:06Z",
+  "size": "default (4 vCPU / 8 GB)",
+  "region": null,
+  "api": { "create_ms": 957.5, "ready_ms": 2587.9, "delete_ms": 150.7 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 10.6,
+    "machine": {
+      "os": "Ubuntu 24.04.4 LTS",
+      "kernel": "7.0.0-44-generic",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "AMD EPYC 9005 (Turin, Zen 5)",
+        "brand": "AMD EPYC",
+        "brand_generic": true,
+        "vendor": "AuthenticAMD",
+        "family": 26,
+        "model": 2,
+        "stepping": 1,
+        "microcode": "0x1000065",
+        "uarch": "Zen 5",
+        "codename": "Turin",
+        "line": "AMD EPYC 9005",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 1024,
+        "l3_kb": 32768,
+        "features": ["avx2", "avx512f", "avx512_bf16", "avx512_vp2intersect", "avx_vnni", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 4.1,
+        "reported_mhz": 3549.998
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 8321458176,
+      "memory_limit_bytes": 7783579648,
+      "swap_bytes": 2147479552,
+      "disk_type": "ext4",
+      "disk_gb": 84.2,
+      "disk_free_gb": 58.13,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 103.58,
+      "root": false,
+      "sudo": true,
+      "docker": true,
+      "docker_version": "29.7.0",
+      "kvm": true,
+      "systemd": true
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 109.72,
+      "round_ms_min": 96.43,
+      "round_ms_max": 160.62,
+      "parts_ms": { "compress": 42.06, "parse": 19.77, "search": 30.14, "sort": 18.57 },
+      "checksum": 2597509
+    }
+  }
+}

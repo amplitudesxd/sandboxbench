@@ -1,9 +1,0 @@
-{
-  "provider": "railway",
-  "suite": "resume",
-  "started_at": "2026-12-30T00:38:30Z",
-  "size": "4 vCPU / 8 GB",
-  "region": "us-east4-eqdc4a",
-  "api": { "create_ms": 2678.9, "ready_ms": 3310, "delete_ms": 150.9 },
-  "result": { "how": "stop", "away_minutes": 2, "setup": [], "cycles": [], "reason": "the app could not be set up: the sandbox stopped answering" }
-}
