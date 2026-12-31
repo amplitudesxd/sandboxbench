@@ -14,6 +14,7 @@ const KEYS: Record<string, string[]> = {
   luxor: ["LUXOR_API_KEY"],
   modal: ["MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET"],
   namespace: ["NAMESPACE_TOKEN"],
+  phron_performance: ["PHRON_API_KEY"],
   promigence: ["PROMIGENCE_API_KEY"],
   railway: ["RAILWAY_API_TOKEN", "RAILWAY_ENVIRONMENT_ID"],
   sprites: ["FLY_API_TOKEN"],
