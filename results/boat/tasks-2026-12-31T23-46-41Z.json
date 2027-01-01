@@ -1,0 +1,264 @@
+{
+  "provider": "boat",
+  "suite": "tasks",
+  "started_at": "2026-12-31T23:46:41Z",
+  "size": "default (4 vCPU / 8 GB)",
+  "region": null,
+  "api": { "create_ms": 647.2, "ready_ms": 1768, "delete_ms": 232.5 },
+  "result": {
+    "finished": true,
+    "steps": [
+      {
+        "name": "setup_base",
+        "status": "ok",
+        "started_at": "2026-12-31T23:46:53.072Z",
+        "seconds": 1.92,
+        "cpu_pct": { "user": 0.9, "system": 6.8, "iowait": 10.1, "steal": 10.4, "idle": 71.8 },
+        "memory_gb": 2.23
+      },
+      {
+        "name": "setup_rust",
+        "status": "ok",
+        "started_at": "2026-12-31T23:46:55.087Z",
+        "seconds": 20.67,
+        "cpu_pct": { "user": 13.7, "system": 10, "iowait": 1.6, "steal": 10, "idle": 64.8 },
+        "memory_gb": 2.89
+      },
+      {
+        "name": "rust_clone",
+        "status": "ok",
+        "started_at": "2026-12-31T23:47:15.802Z",
+        "seconds": 1.23,
+        "cpu_pct": { "user": 2.8, "system": 3, "iowait": 7.2, "steal": 2.2, "idle": 84.7 },
+        "memory_gb": 3.57
+      },
+      {
+        "name": "rust_fetch",
+        "status": "ok",
+        "started_at": "2026-12-31T23:47:17.065Z",
+        "seconds": 1.47,
+        "cpu_pct": { "user": 7.2, "system": 14, "iowait": 12.8, "steal": 7.2, "idle": 58.8 },
+        "memory_gb": 3.02
+      },
+      {
+        "name": "rust_build",
+        "status": "ok",
+        "started_at": "2026-12-31T23:47:18.583Z",
+        "seconds": 46.53,
+        "cpu_pct": { "user": 76.1, "system": 12, "iowait": 0.1, "steal": 8.7, "idle": 3.1 },
+        "memory_gb": 3.86
+      },
+      {
+        "name": "setup_uv",
+        "status": "ok",
+        "started_at": "2026-12-31T23:48:05.595Z",
+        "seconds": 3.27,
+        "cpu_pct": { "user": 15.6, "system": 18.2, "iowait": 0.6, "steal": 18.8, "idle": 46.8 },
+        "memory_gb": 3.23
+      },
+      {
+        "name": "setup_postgres",
+        "status": "ok",
+        "started_at": "2026-12-31T23:48:08.904Z",
+        "seconds": 2.12,
+        "cpu_pct": { "user": 19.1, "system": 20.3, "iowait": 0.2, "steal": 15.9, "idle": 44.5 },
+        "memory_gb": 3.06
+      },
+      {
+        "name": "django_clone",
+        "status": "ok",
+        "started_at": "2026-12-31T23:48:11.068Z",
+        "seconds": 3.42,
+        "cpu_pct": { "user": 8.4, "system": 8.5, "iowait": 0.6, "steal": 9.2, "idle": 73.2 },
+        "memory_gb": 3.01
+      },
+      {
+        "name": "django_install",
+        "status": "ok",
+        "started_at": "2026-12-31T23:48:14.534Z",
+        "seconds": 7.36,
+        "cpu_pct": { "user": 17.4, "system": 8, "iowait": 0.2, "steal": 12, "idle": 62.4 },
+        "memory_gb": 3.12
+      },
+      {
+        "name": "postgres_start",
+        "status": "ok",
+        "started_at": "2026-12-31T23:48:21.991Z",
+        "seconds": 1.73,
+        "cpu_pct": { "user": 9.8, "system": 10.4, "iowait": 3.9, "steal": 20.4, "idle": 55.4 },
+        "memory_gb": 3.1
+      },
+      {
+        "name": "postgres_load",
+        "status": "ok",
+        "started_at": "2026-12-31T23:48:23.792Z",
+        "seconds": 12.67,
+        "cpu_pct": { "user": 20.6, "system": 13.1, "iowait": 4.1, "steal": 20.4, "idle": 41.8 },
+        "memory_gb": 3.55
+      },
+      {
+        "name": "django_test",
+        "status": "ok",
+        "started_at": "2026-12-31T23:48:36.514Z",
+        "seconds": 69.2,
+        "cpu_pct": { "user": 29.3, "system": 13.1, "iowait": 2, "steal": 15.7, "idle": 39.9 },
+        "memory_gb": 4.26
+      },
+      {
+        "name": "docker_build",
+        "status": "ok",
+        "started_at": "2026-12-31T23:49:46.759Z",
+        "seconds": 20.09,
+        "cpu_pct": { "user": 23.4, "system": 12.7, "iowait": 4.1, "steal": 12.8, "idle": 47.1 },
+        "memory_gb": 3.07
+      },
+      {
+        "name": "setup_node",
+        "status": "ok",
+        "started_at": "2026-12-31T23:50:06.913Z",
+        "seconds": 9.58,
+        "cpu_pct": { "user": 11.9, "system": 11.5, "iowait": 0.6, "steal": 24.6, "idle": 51.3 },
+        "memory_gb": 3.44
+      },
+      {
+        "name": "web_install",
+        "status": "ok",
+        "started_at": "2026-12-31T23:50:16.550Z",
+        "seconds": 7.1,
+        "cpu_pct": { "user": 32.8, "system": 34, "iowait": 3, "steal": 12, "idle": 18.2 },
+        "memory_gb": 4.33
+      },
+      {
+        "name": "web_dev",
+        "status": "ok",
+        "started_at": "2026-12-31T23:50:23.688Z",
+        "seconds": 7.92,
+        "cpu_pct": { "user": 52.5, "system": 11.8, "iowait": 0.9, "steal": 7.3, "idle": 27.5 },
+        "memory_gb": 4.61
+      },
+      {
+        "name": "web_edit",
+        "status": "ok",
+        "started_at": "2026-12-31T23:50:31.644Z",
+        "seconds": 0.14,
+        "cpu_pct": { "user": 31.3, "system": 20.9, "iowait": 0, "steal": 13.4, "idle": 34.3 },
+        "memory_gb": 4.8
+      },
+      {
+        "name": "setup_browser",
+        "status": "ok",
+        "started_at": "2026-12-31T23:50:31.846Z",
+        "seconds": 77.34,
+        "cpu_pct": { "user": 21.7, "system": 15.6, "iowait": 5.1, "steal": 13, "idle": 44.5 },
+        "memory_gb": 5.91
+      },
+      {
+        "name": "web_screenshot",
+        "status": "ok",
+        "started_at": "2026-12-31T23:51:49.226Z",
+        "seconds": 1.86,
+        "cpu_pct": { "user": 38.6, "system": 10.5, "iowait": 0.9, "steal": 4.5, "idle": 45.5 },
+        "memory_gb": 6.08
+      },
+      {
+        "name": "web_build",
+        "status": "ok",
+        "started_at": "2026-12-31T23:51:51.140Z",
+        "seconds": 12.29,
+        "cpu_pct": { "user": 54.5, "system": 4.7, "iowait": 0.5, "steal": 1.8, "idle": 38.4 },
+        "memory_gb": 5.96
+      },
+      {
+        "name": "vue_clone",
+        "status": "ok",
+        "started_at": "2026-12-31T23:52:04.962Z",
+        "seconds": 1.16,
+        "cpu_pct": { "user": 5.7, "system": 6.4, "iowait": 1.1, "steal": 2.3, "idle": 84.5 },
+        "memory_gb": 4.48
+      },
+      {
+        "name": "vue_install",
+        "status": "ok",
+        "started_at": "2026-12-31T23:52:06.164Z",
+        "seconds": 6.4,
+        "cpu_pct": { "user": 40, "system": 29.2, "iowait": 0.4, "steal": 1.4, "idle": 29 },
+        "memory_gb": 5.72
+      },
+      {
+        "name": "vue_typecheck",
+        "status": "ok",
+        "started_at": "2026-12-31T23:52:12.598Z",
+        "seconds": 29.25,
+        "cpu_pct": { "user": 39, "system": 8.4, "iowait": 0.4, "steal": 3.1, "idle": 49.1 },
+        "memory_gb": 6.24
+      },
+      {
+        "name": "vue_test",
+        "status": "ok",
+        "started_at": "2026-12-31T23:52:41.888Z",
+        "seconds": 59.94,
+        "cpu_pct": { "user": 69.3, "system": 7.9, "iowait": 0, "steal": 4.7, "idle": 18.1 },
+        "memory_gb": 6.3
+      },
+      {
+        "name": "vue_build",
+        "status": "ok",
+        "started_at": "2026-12-31T23:53:41.888Z",
+        "seconds": 27.86,
+        "cpu_pct": { "user": 69.1, "system": 8, "iowait": 0, "steal": 3.1, "idle": 19.9 },
+        "memory_gb": 6.14
+      },
+      {
+        "name": "vue_reinstall",
+        "status": "ok",
+        "started_at": "2026-12-31T23:54:09.793Z",
+        "seconds": 1.86,
+        "cpu_pct": { "user": 15.8, "system": 39.3, "iowait": 1.2, "steal": 5.7, "idle": 38.1 },
+        "memory_gb": 5.51
+      },
+      {
+        "name": "shell_prepare",
+        "status": "ok",
+        "started_at": "2026-12-31T23:54:11.707Z",
+        "seconds": 0.11,
+        "cpu_pct": { "user": 6.1, "system": 14.3, "iowait": 2, "steal": 18.4, "idle": 59.2 },
+        "memory_gb": 5.51
+      },
+      {
+        "name": "shell_inside",
+        "status": "ok",
+        "started_at": "2026-12-31T23:54:11.862Z",
+        "seconds": 83.05,
+        "cpu_pct": { "user": 28.4, "system": 6.4, "iowait": 0.1, "steal": 11, "idle": 54.1 },
+        "memory_gb": 5.89
+      },
+      { "name": "shell_outside", "status": "ok", "seconds": 102.68, "cpu_pct": null }
+    ],
+    "commands": {
+      "inside_ms": [21.6, 14.1, 9.1, 10.2, 10.9, 8.2, 23.8, 6.2, 7.3, 8.4, 6.6, 5.9, 8.8, 8.5, 81.5, 11.9, 15.1, 7, 24.4, 11.8, 64.5, 13.4, 9.5, 16.7, 8.7, 9.1, 7.5, 7.1, 10.4, 9, 3612.2, 9.5, 22.2, 7, 11.6, 12.5, 56.5, 7.6, 6.4, 3757.5, 9.2, 7.7, 7, 8.1, 6.6, 2131, 5502.8, 13.9, 17.5, 8.2, 57, 13.1, 9, 9.1, 3560, 7.1, 7.7, 9.5, 9, 5.3, 6.4, 3041.6, 6.4, 6.4, 5.6, 6.6, 5.8, 3070.4, 5.4, 9.6, 5, 13.4, 14.4, 4.3, 5.4, 5.2, 5.8, 6.4, 6.2, 5.5, 5.3, 5.8, 6, 6.3, 6.2, 6.8, 2629.6, 4.4, 52.4, 19.7, 8.3, 30.9, 5.5, 31.1, 20.2, 4.9, 2522.6, 5.1, 6, 9.3, 258.8, 4, 6.6, 6, 22.2, 4.9, 5.6, 5.6, 5, 5.4, 5.9, 5.6, 6.1, 4.3, 4.3, 4.5, 5.2, 4.7, 6.5, 7.5, 7.3, 7.7, 5.4, 7, 6.7, 7.4, 6.6, 10.4, 3205.9, 5.5, 8.3, 635.3, 1672.3, 38072.8, 6289.5, 7.1, 6.3, 5.3, 14.3, 11.8, 7.2, 8.8, 10.2, 9.7, 19.5, 7.1, 9.4, 657.5, 13, 7.2],
+      "outside_ms": [217.8, 214.7, 232.9, 212.6, 216.9, 231.5, 233.6, 214.7, 206.4, 210.2, 213.1, 213.9, 203.5, 232, 306.1, 234.9, 219.8, 209, 226.2, 220.8, 280.6, 223.6, 212.5, 232.8, 217.2, 232.8, 214.1, 213.4, 223.1, 256.6, 4203.5, 223.5, 246.7, 228.3, 227, 227.4, 273.9, 220.7, 233.7, 4196, 209.8, 218.9, 210.3, 283.6, 222, 2010.7, 5440.4, 214.1, 252.8, 226.8, 265.7, 209.4, 205.2, 210.9, 3399.7, 217.2, 204.7, 204.8, 207.9, 214.9, 200.7, 3256.1, 203.2, 199.7, 199.6, 201.1, 213.7, 3309.1, 205.8, 224.8, 214.8, 206.7, 210.2, 202.8, 222.6, 204.4, 212.8, 210.9, 209.1, 245, 205.1, 223.1, 216.1, 219.4, 207, 217.2, 3557.5, 201.3, 261.1, 275.2, 198, 194.6, 202.4, 203.5, 206.8, 205.7, 3390.3, 203.3, 206.2, 206.3, 275.7, 199.1, 212.5, 209, 208.7, 223.7, 201.1, 210.4, 201.7, 197, 204.6, 197.8, 314.2, 201.6, 204.4, 206.5, 217.4, 202.8, 200.8, 204.7, 208.1, 202.5, 200.2, 201.4, 202.7, 205, 201.9, 204.6, 3009.9, 207, 207.6, 711.8, 1253.5, 30442.1, 4254.7, 213, 249.7, 204.6, 207.5, 214.5, 197.8, 206.8, 202.4, 203.1, 218.9, 210.4, 226.6, 834.9, 214.5, 229],
+      "retries": 0
+    },
+    "machine": {
+      "kernel": "Linux 7.0.0-44-generic x86_64",
+      "os": "Ubuntu 24.04.4 LTS",
+      "libc": "gnu",
+      "disk_type": "ext4",
+      "user": "user",
+      "root_through": "sudo -n -E",
+      "nproc": 4,
+      "cpu_quota": null,
+      "memory_limit_bytes": null,
+      "memory_bytes": 8321462272,
+      "cpu_stats": "ok",
+      "installed_packages": null,
+      "node": "v24.22.1",
+      "pnpm": "12.29.0",
+      "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+      "python": "Python 3.12.15",
+      "docker": "29.7.0",
+      "work_bytes": 263793349,
+      "disk_free_low_mb": 53510
+    }
+  }
+}
