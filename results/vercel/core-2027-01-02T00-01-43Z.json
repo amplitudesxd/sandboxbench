@@ -1,0 +1,62 @@
+{
+  "provider": "vercel",
+  "suite": "core",
+  "started_at": "2027-01-02T00:01:43Z",
+  "size": "4 vCPU / 8 GB",
+  "region": null,
+  "api": { "create_ms": 236.5, "ready_ms": 339.4, "delete_ms": 1234.3 },
+  "result": {
+    "probe_version": "1.0.0",
+    "seconds": 12.9,
+    "machine": {
+      "os": "Ubuntu 26.04.1 LTS",
+      "kernel": "6.18.67",
+      "arch": "amd64",
+      "virtualization": "vm",
+      "cpu": {
+        "name": "Intel(R) Xeon(R) Processor @ 2.90GHz (Ice Lake-SP, Sunny Cove)",
+        "brand": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+        "brand_generic": false,
+        "vendor": "GenuineIntel",
+        "family": 6,
+        "model": 106,
+        "stepping": 6,
+        "microcode": "0x1",
+        "uarch": "Sunny Cove",
+        "codename": "Ice Lake-SP",
+        "line": "Intel Xeon Scalable, 3rd gen",
+        "hypervisor": "KVMKVMKVM",
+        "l2_kb": 1280,
+        "l3_kb": 55296,
+        "features": ["avx2", "avx512f", "sha_ni", "vaes", "vpclmulqdq"],
+        "measured_ghz": 3.47,
+        "reported_mhz": 2899.966
+      },
+      "cpus_visible": 4,
+      "cpus_usable": 4,
+      "cpu_quota": 0,
+      "memory_bytes": 8811704320,
+      "memory_limit_bytes": 8589934592,
+      "swap_bytes": 0,
+      "disk_type": "xfs",
+      "disk_gb": 68.65,
+      "disk_free_gb": 64.89,
+      "cgroup_version": 2,
+      "clocksource": "tsc",
+      "uptime_s": 3.97,
+      "root": false,
+      "sudo": true,
+      "docker": false,
+      "kvm": false,
+      "systemd": false
+    },
+    "one_core": {
+      "rounds": 80,
+      "round_ms": 150.16,
+      "round_ms_min": 139.08,
+      "round_ms_max": 187.64,
+      "parts_ms": { "compress": 54.46, "parse": 30.71, "search": 35.83, "sort": 29.5 },
+      "checksum": 2597509
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "provider": "daytona",
+  "suite": "resume",
+  "started_at": "2027-01-02T00:09:34Z",
+  "size": "v2 VM, zen3, up to 4 vCPU / 8 GiB (guarantees 0.125 cores / 1 GiB)",
+  "region": "us-east-ash-1",
+  "api": { "create_ms": 875.5, "ready_ms": 1084.5, "delete_ms": 59.5 },
+  "result": {
+    "how": "stop",
+    "away_minutes": 2,
+    "setup": [
+      {
+        "name": "setup_base",
+        "status": "ok",
+        "started_at": "2027-01-02T00:09:37.345Z",
+        "seconds": 0,
+        "cpu_pct": { "user": 50, "system": 0, "iowait": 0, "steal": 0, "idle": 50 }
+      },
+      {
+        "name": "setup_node",
+        "status": "ok",
+        "started_at": "2027-01-02T00:09:37.357Z",
+        "seconds": 2.33,
+        "cpu_pct": { "user": 23.7, "system": 12, "iowait": 0.9, "steal": 0, "idle": 63.5 }
+      },
+      {
+        "name": "web_install",
+        "status": "ok",
+        "started_at": "2027-01-02T00:09:39.696Z",
+        "seconds": 2.51,
+        "cpu_pct": { "user": 29, "system": 20.7, "iowait": 15.1, "steal": 0, "idle": 35.2 }
+      },
+      {
+        "name": "setup_postgres",
+        "status": "ok",
+        "started_at": "2027-01-02T00:09:42.217Z",
+        "seconds": 0.83,
+        "cpu_pct": { "user": 16.8, "system": 8.4, "iowait": 0.9, "steal": 0, "idle": 73.9 }
+      },
+      {
+        "name": "postgres_start",
+        "status": "ok",
+        "started_at": "2027-01-02T00:09:43.058Z",
+        "seconds": 1.25,
+        "cpu_pct": { "user": 4, "system": 6, "iowait": 16, "steal": 0, "idle": 73.9 }
+      },
+      {
+        "name": "postgres_load",
+        "status": "ok",
+        "started_at": "2027-01-02T00:09:44.313Z",
+        "seconds": 3.59,
+        "cpu_pct": { "user": 21.1, "system": 3.1, "iowait": 7.3, "steal": 0, "idle": 68.5 }
+      },
+      {
+        "name": "app_start",
+        "status": "ok",
+        "started_at": "2027-01-02T00:09:47.913Z",
+        "seconds": 3.14,
+        "cpu_pct": { "user": 56.1, "system": 6.2, "iowait": 0.8, "steal": 0, "idle": 36.9 }
+      }
+    ],
+    "cycles": [
+      { "away_ms": 3648.8, "sandbox_ms": 1633.3, "back_ms": 2103.6, "restarted": [] },
+      { "away_ms": 3293.4, "sandbox_ms": 2421.4, "back_ms": 2627.1, "restarted": [] },
+      { "away_ms": 5265.4, "sandbox_ms": 2932, "back_ms": 3200, "restarted": [] }
+    ]
+  }
+}
